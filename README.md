@@ -1,69 +1,29 @@
-🌐 Anurag Singh – Portfolio
-This is my personal developer portfolio, built to showcase my work, skills, and approach to building clean, functional web applications.
-The portfolio reflects how I think, design, and build — minimal, structured, and purposeful.
+# Anurag Singh | Developer Portfolio
 
-👋 About Me
-I’m Anurag Singh, a B.Tech Computer Science student and web developer.
-I enjoy:
-Building interactive and clean user interfaces
-Solving problems through logic and structure
-Learning new technologies by building real projects
-I believe in silent execution, discipline, and constant improvement.
+My portfolio brings together selected web projects, skills, certificates, and ways to reach me. I use it to show what I built and explain my role on team projects.
 
-🛠️ Tech Stack
-HTML
-CSS
-JavaScript
-React
-Git & GitHub
-Java
-jQuery
-SQL
+[Portfolio on Vercel](https://portfolio-i5bp.vercel.app/) · [GitHub Pages](https://singhanurag0317-bit.github.io/PORTFOLIO/)
 
-✨ What This Portfolio Includes
+## Explore the site
 
-🧠 About Section – my mindset and approach
+- [Projects](projects.html): selected applications and project links.
+- [About](about.html) and [Skills](skills.html): background and areas I’m developing.
+- [Certificates](certificates.html) and [Contact](contact.html): learning records and ways to get in touch.
 
-🚀 Projects Section – selected real-world projects
+## How it’s built
 
-🛠️ Skills Section – technologies I work with
+This is a static site built with HTML, CSS, and JavaScript. It uses GSAP and ScrollTrigger for animations and Font Awesome for icons. The stylesheet files are in `css/`, the shared JavaScript is in `script.js`, and images and other assets are in `assets/`.
 
-📜 Certificates Section – proof of learning & consistency
+## Run locally
 
-📬 Contact Section – ways to reach me directly
+No npm install or build step is required. With Python 3 installed, serve the files from the repository root:
 
-Designed with subtle colors, smooth interactions, and minimal animations for a professional look.
+```bash
+git clone https://github.com/singhanurag0317-bit/PORTFOLIO.git
+cd PORTFOLIO
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-🌐 Live Portfolio
-👉 Visit here:
-https://singhanurag0317-bit.github.io/PORTFOLIO/
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). An internet connection is needed for the externally hosted icons and animation scripts.
 
-📂 Featured Projects
-
-Smart Dashboard – A personal productivity dashboard combining notes, focus timer, and utilities
-More projects added regularly as I build and refine
-
-Each project includes:
-Live demo
-Source code
-Clear purpose and learnings
-
-📚 What I Focus On
-Writing clean and readable code
-Understanding problems before jumping to solutions
-Improving fundamentals rather than chasing trends
-
-🔮 Future Plans
-Add more problem-solving based projects
-Improve UI/UX consistency
-Expand projects that reflect real-world developer needs
-
-📞 Contact
-
-WhatsApp: 
-GitHub: https://github.com/singhanurag0317-bit
-LinkedIn: https://www.linkedin.com/in/anurag-singh-121733238/
-
-© Copyright
-
-© 2025 Anurag Singh. All rights reserved.
+[GitHub](https://github.com/singhanurag0317-bit) · [LinkedIn](https://www.linkedin.com/in/anurag-singh-121733238/)
