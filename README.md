@@ -25,7 +25,7 @@ For the optional contact-route check, place a trusted checkout of singhanurag031
 
 - Update the introduction, contact details, skills and journey in `src/content/profile.ts`. A non-null portrait record with a public image path, dimensions and alt text replaces the labeled temporary portrait.
 - Edit project metadata, demo conditions, source links, data flows and test commands in `src/content/projects.ts`. Keep homepage artwork under `public/images/covers` and genuine case screenshots under `public/images/projects`. Keep the teaser separate until a new flagship is ready.
-- The silent walkthroughs under `public/walkthroughs` use timed captures from local fictional fixtures. Update both formats, the numbered screenshots and English WebVTT together. The transcript uses the cue text. No student or mailbox access is needed.
+- The silent walkthroughs under `public/walkthroughs` use timed captures from local fictional fixtures. Update both formats, the numbered screenshots and English WebVTT together. The step player and transcript share the same cue text and timing. Playback starts on request. An MP4 download is available separately. No student or mailbox access is needed.
 - Update merged pull requests and certificate metadata in `src/content/credentials.ts`. Serve only approved documents from `public/documents`. Both résumé actions use the same file. Public files remain accessible on GitHub and the website even when search engines honor the noindex header. Rebuild after changing a file.
 - Check image proportions and links when replacing assets. Keep the AS favicon and social preview in sync with the site.
 

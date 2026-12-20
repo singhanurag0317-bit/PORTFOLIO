@@ -50,6 +50,13 @@ try {
       await images();
       assert.equal(await page.locator("h1").textContent(), project.title);
       assert.equal(await page.locator(".case-image").count(), 2);
+      if (project.walkthrough) {
+        const viewer = page.locator("#walkthrough");
+        await viewer.getByRole("button", { name: "Next" }).click();
+        assert.match(await viewer.getByRole("status").innerText(), /^Step 2 of/);
+        await viewer.getByRole("button", { name: "Previous" }).click();
+        assert.match(await viewer.getByRole("status").innerText(), /^Step 1 of/);
+      }
       await page.locator("footer a").last().click();
       await page.waitForURL("**/work/" + supportingProjects[(i + 1) % 4].slug);
       await page.locator("header a").last().click();

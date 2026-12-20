@@ -277,7 +277,12 @@ dialog::backdrop { background: #000a; }
 .permissions { margin-block: 1rem; }
 .permissions :is(th, td) { text-align: left; vertical-align: top; padding: .65rem .65rem .65rem 0; border-top: 1px solid var(--color-divider); }
 section.walkthrough { padding-block: 0 2rem; scroll-margin-top: 1rem; }
-.walkthrough video { width: 100%; height: auto; background: var(--color-surface); }
+.step-image img { width: 100%; height: auto; cursor: zoom-in; }
+.step-controls { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--color-divider); margin-bottom: 1rem; }
+.step-controls button { min-height: 48px; color: var(--color-accent); }
+.step-controls button:disabled { color: var(--color-muted); cursor: default; }
+.step-controls button:enabled:hover { text-decoration: underline; }
+.walkthrough [role=status] { color: var(--color-copy); line-height: 1.5; }
 @media (max-width: 740px) {
   .flow { display: grid; gap: .3rem; }
   .flow li:not(:last-child)::after { content: "↓"; }

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { Walkthrough } from "@/components/walkthrough";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +7,19 @@ import { Arrow, Container, Monogram, TextLink } from "@/components/ui";
 import { publishedProjects, type Screenshot } from "@/content/projects";
 import { pageMetadata } from "@/lib/seo";
 import { profile } from "@/content/profile";
+
+function readSteps(slug: string) {
+  const cues = readFileSync(`public/walkthroughs/${slug}.vtt`, "utf8");
+  function milliseconds(time: string) {
+    const [hours, minutes, seconds] = time.split(":").map(Number);
+    return ((hours * 60 + minutes) * 60 + seconds) * 1000;
+  }
+  return cues.trim().split("\n\n").slice(1).map(cue => {
+    const [timing, ...lines] = cue.split("\n");
+    const [start, end] = timing.split(" --> ").map(milliseconds);
+    return { caption: lines.join(" "), duration: end - start };
+  });
+}
 
 type Props = { params: Promise<{ slug: string }> };
 const projects = publishedProjects();
@@ -80,26 +94,7 @@ export default async function CaseStudy(props: Props) {
         {project.walkthrough && (
           <section id="walkthrough" className="walkthrough">
             <h2 className="case-label">Local walkthrough · {project.walkthrough} · Fictional data</h2>
-            <video controls playsInline preload="none" width="1120" height="740"
-              aria-label={project.title + " local walkthrough"} poster={`/walkthroughs/${project.slug}/0.png`}>
-              <source src={`/walkthroughs/${project.slug}.webm`} type="video/webm" />
-              <source src={`/walkthroughs/${project.slug}.mp4`} type="video/mp4" />
-              <track default kind="captions" label="English" srcLang="en" src={`/walkthroughs/${project.slug}.vtt`} />
-            </video>
-            <details>
-              <summary>Read the steps and open screenshots</summary>
-              <ol className="list-decimal pl-6 space-y-2">
-                {readFileSync(`public/walkthroughs/${project.slug}.vtt`, "utf8")
-                  .trim().split("\n\n").slice(1).map((cue, index) => (
-                    <li key={cue}>
-                      <a className="underline underline-offset-4" href={`/walkthroughs/${project.slug}/${index}.png`}>
-                        {cue.split("\n").slice(1).join(" ")}
-                        <span className="sr-only"> (screenshot)</span>
-                      </a>
-                    </li>
-                  ))}
-              </ol>
-            </details>
+            <Walkthrough slug={project.slug} steps={readSteps(project.slug)} />
           </section>
         )}
         {project.screenshots.slice(1).map(image => <ProjectFigure key={image.src} image={image} />)}
