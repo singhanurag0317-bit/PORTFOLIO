@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+The local demo starts with sample projects and no signed-in user.
+
+00:00:06.000 --> 00:00:12.000
+React, a frontend role and two hours a week give Campus atlas a 60% fit.
+
+00:00:12.000 --> 00:00:18.000
+The explanation lists CSS as a missing skill and shows the points for each factor.
+
+00:00:18.000 --> 00:00:24.000
+Omitting hours removes availability from the calculation.
+
+00:00:24.000 --> 00:00:30.000
+Entering zero hours keeps availability in the calculation with zero points.
+
+00:00:30.000 --> 00:00:36.000
+Adding CSS and eight available hours changes the same project’s score.
+

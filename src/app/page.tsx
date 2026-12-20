@@ -46,9 +46,9 @@ export default function Home() {
           <Portrait />
         </section>
         <section id="work" aria-labelledby="work-title" tabIndex={-1}>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="work-title">Selected work</h2>
-            <a className="work-link" href={profile.social.GitHub + "?tab=repositories"}>View all work <Arrow /></a>
+            <a className="work-link" href={profile.social.GitHub + "?tab=repositories"}>View repositories <Arrow /></a>
           </div>
           <WorkGrid />
         </section>

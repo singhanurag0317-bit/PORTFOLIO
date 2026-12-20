@@ -80,3 +80,6 @@ footer.colophon { display: flex; align-items: center; gap: 1rem; padding-block: 
   footer.colophon { gap: .6rem; font-size: .875rem; }
   .colophon span { font-size: .875rem; }
 }
+.skills-list a { text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: .22em; }
+.skills-list a:hover { color: var(--color-accent); }
+.certificates small { margin-left: .3em; }

@@ -53,3 +53,24 @@ test("conceptual covers are separate from the application screenshots", () => {
     assert.ok(screenshots.length >= 2 && screenshots.every(s => s.src.startsWith("/images/projects/")));
   }
 });
+
+test("every walkthrough cue has a genuine screenshot and both video formats", () => {
+  for (const project of supportingProjects.filter(p => p.walkthrough)) {
+    const path = "public/walkthroughs/" + project.slug;
+    for (const suffix of [".mp4", ".webm"]) assert.ok(existsSync(path + suffix));
+    const cues = readFileSync(path + ".vtt", "utf8").trim().split("\n\n").slice(1);
+    assert.ok(cues.length > 0);
+    cues.forEach((cue, i) => {
+      assert.ok(cue.includes("-->") && existsSync(path + "/" + i + ".png"));
+    });
+  }
+});
+
+test("gallery metadata uses project technologies and every case study cites source", () => {
+  for (const project of supportingProjects) {
+    assert.ok(project.highlights.length >= 2 && project.highlights.length <= 3);
+    assert.ok(project.highlights.every(item => project.stack.includes(item)));
+    assert.ok(project.availability && project.flow.length === 4 && project.testCommand);
+    assert.ok(project.sources.length >= 2);
+  }
+});

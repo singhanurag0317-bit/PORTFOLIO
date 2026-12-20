@@ -18,7 +18,13 @@ function WorkLink({ project, sizes }: { project: SupportingProject | FeaturedPro
       {cover && <div className="work-cover">
         <Image src={cover} fill alt="" sizes={sizes} />
       </div>}
-      <h3>{project.title} <Arrow /></h3>
+      <h3>{project.title}<span className="sr-only"> case study</span> <Arrow /></h3>
+      {project.placement === "supporting" && (
+        <div className="work-meta">
+          <span>{project.highlights.join(" · ")}</span>
+          <span>{project.availability}</span>
+        </div>
+      )}
       <p>{project.summary}</p>
     </Link>
   );

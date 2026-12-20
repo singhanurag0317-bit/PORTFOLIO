@@ -4,6 +4,22 @@ import { useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import { Arrow } from "./ui";
 
+export function CopyEmail() {
+  const [feedback, setFeedback] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setFeedback("Copied");
+    } catch {
+      setFeedback("Select the address above to copy it.");
+    }
+  }
+  return <div className="flex flex-wrap gap-x-3 items-center">
+    <button type="button" className="text-link" onClick={copy}>Copy email</button>
+    <small role="status">{feedback}</small>
+  </div>;
+}
+
 export function Resume({ hero = false, pdf }: { hero?: boolean; pdf: string | null }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const label = hero ? <>View résumé <Arrow /></> : "Resume";

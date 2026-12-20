@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +28,7 @@ export async function generateMetadata(props: Props) {
 function ProjectFigure({ image, first = false }: { image: Screenshot; first?: boolean }) {
   return (
     <figure className="case-figure">
-      <a className="case-image" href={image.src}>
+      <a className="case-image" href={image.src} aria-label={`Open full resolution: ${image.alt}`}>
         <Image src={image.src} width={image.width} height={image.height} alt={image.alt}
           preload={first} sizes="(max-width: 740px) min(88vw, 496px), (max-width: 996px) 90vw, 896px" />
       </a>
@@ -47,18 +48,60 @@ export default async function CaseStudy(props: Props) {
       </header>
       <main className="case" id="content" tabIndex={-1}>
         <h1>{project.title}</h1>
+        <h2 className="case-label">My contribution</h2>
         <p className="case-lead">{project.contribution}</p>
         <p className="text-accent">{project.stack.join(" · ")}</p>
         <div className="flex flex-wrap gap-x-8 mt-5">
           <TextLink href={project.repository}>View code</TextLink>
+          {project.walkthrough && <a className="work-link" href="#walkthrough">Watch walkthrough ({project.walkthrough})</a>}
           {project.website && <TextLink href={project.website}>{project.siteLabel ?? "Visit site"}</TextLink>}
         </div>
         <p className="text-muted">{project.access}</p>
+        <ol className="flow" aria-label={project.slug === "hostel-manager" ? "Record relationships" : "Data flow"}>
+          {project.flow.map(step => <li key={step}>{step}</li>)}
+        </ol>
         {project.screenshots[0] && <ProjectFigure image={project.screenshots[0]} first />}
         <section className="case-row">
           <h2>How it works</h2>
-          <p>{project.workflow}</p>
+          <div>
+            <p>{project.workflow}</p>
+            {project.slug === "hostel-manager" && <>
+              <table className="permissions">
+                <caption className="sr-only">Permissions by role</caption>
+                <tbody>
+                  <tr><th scope="row">Student</th><td>View own assignment, file a complaint and read replies.</td></tr>
+                  <tr><th scope="row">Admin</th><td>Assign beds, reply to complaints and update rent records.</td></tr>
+                </tbody>
+              </table>
+              <code>bed INTEGER UNIQUE REFERENCES beds(id)</code>
+            </>}
+          </div>
         </section>
+        {project.walkthrough && (
+          <section id="walkthrough" className="walkthrough">
+            <h2 className="case-label">Local walkthrough · {project.walkthrough} · Fictional data</h2>
+            <video controls playsInline preload="none" width="1120" height="740"
+              aria-label={project.title + " local walkthrough"} poster={`/walkthroughs/${project.slug}/0.png`}>
+              <source src={`/walkthroughs/${project.slug}.webm`} type="video/webm" />
+              <source src={`/walkthroughs/${project.slug}.mp4`} type="video/mp4" />
+              <track default kind="captions" label="English" srcLang="en" src={`/walkthroughs/${project.slug}.vtt`} />
+            </video>
+            <details>
+              <summary>Read the steps and open screenshots</summary>
+              <ol className="list-decimal pl-6 space-y-2">
+                {readFileSync(`public/walkthroughs/${project.slug}.vtt`, "utf8")
+                  .trim().split("\n\n").slice(1).map((cue, index) => (
+                    <li key={cue}>
+                      <a className="underline underline-offset-4" href={`/walkthroughs/${project.slug}/${index}.png`}>
+                        {cue.split("\n").slice(1).join(" ")}
+                        <span className="sr-only"> (screenshot)</span>
+                      </a>
+                    </li>
+                  ))}
+              </ol>
+            </details>
+          </section>
+        )}
         {project.screenshots.slice(1).map(image => <ProjectFigure key={image.src} image={image} />)}
         {[
           ["Design decision", project.decision],
@@ -69,7 +112,23 @@ export default async function CaseStudy(props: Props) {
             <p>{description}</p>
           </section>
         )}
-        <TextLink href={project.repository + project.evidence}>Explore the implementation</TextLink>
+        <section className="case-row">
+          <h2>Code and tests</h2>
+          <div>
+            <div className="flex flex-wrap gap-x-6">
+              {project.sources.map(([label, path]) => (
+                <TextLink key={label} href={path.startsWith("https:") ? path : project.repository + "/blob/main/" + path}>{label}</TextLink>
+              ))}
+            </div>
+            <p className="test-note">{project.slug === "noctratech" ? "From the portfolio checkout with the site source alongside it" : "From the project repository"}</p>
+            <code>{project.testCommand}</code>
+            {project.slug === "devconnect" && <details>
+              <summary>Run the sample board locally</summary>
+              <code>node -e &quot;require('./app').listen(3121,'127.0.0.1')&quot;</code>
+              <p>Open <code>http://127.0.0.1:3121/projects/demo</code> and try React, Frontend and two hours a week. Run <code>npm run test:integration</code> only with a disposable local MongoDB database.</p>
+            </details>}
+          </div>
+        </section>
       </main>
       <footer className="flex flex-wrap justify-between gap-4">
         <Link className="work-link" href="/#work">All work</Link>

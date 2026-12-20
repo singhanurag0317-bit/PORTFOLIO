@@ -1,74 +1,36 @@
-# Anurag Singh — Portfolio V2
+# Anurag Singh · Portfolio V2
 
-Portfolio V2 uses the existing portfolio-i5bp.vercel.app production origin. Vercel production enables indexing, while local builds can simulate this with VERCEL_ENV=production. The labeled temporary portrait remains until profile.portrait is set. Both résumé controls link to the original supplied PDF. Public documents have a noindex header, which does not restrict access.
+Next.js App Router portfolio served by the existing Vercel project `portfolio-anurag` at https://portfolio-i5bp.vercel.app/. The four case studies are statically generated. The reserved flagship is a teaser with no detail route.
 
-## Local development
+## Run locally
 
-Use Node 24 and npm 11. From the project directory run:
+Use Node.js 24 and npm. From the checkout root run `npm ci` and `npm run dev`. Open http://localhost:3000. No service credentials are needed.
 
-```sh
-npm ci
-npm run dev
-```
-
-Open http://localhost:3000. On this Cloud machine set `export npm_config_cache=/workspace/scratch/npm` first if the home directory cache is unavailable. The scripts select Webpack for the Tailwind PostCSS integration. No environment variables or external services are needed by the application.
+## Verify changes
 
 ```sh
 npm run lint
 npm run typecheck
 npm test
+npm audit
 npm run build
 npm start
 ```
 
-Stop the development server before starting production on the same port. The tests check project placement, contribution URL structure and local asset paths. They do not contact third-party sites.
+In a second terminal run `npx playwright install chromium` followed by `npm run e2e`. Set CHROMIUM_PATH for an existing Chromium executable or BASE_URL for another local preview. The browser suite checks navigation, keyboard access, project order and next links, images, PDF bytes and headers, redirects and missing pages. Content tests cover configured files and project placement. Neither suite verifies third-party links or hosted application integrations.
 
-## Editing
+For the optional contact-route check, place a trusted checkout of singhanurag0317-bit/noctratech-web alongside this repository and run `node tests/enquiry.mjs ../noctratech-web`. This executes the TypeScript handler with a simulated mail transport and synthetic inputs. It does not send mail.
 
-- Change palette, type scale and local Fontsource faces in `src/app/globals.css`. Space Grotesk and Instrument Serif italic use Latin WOFF2 files under the SIL Open Font License. The AS mark in `public/as.svg` doubles as the favicon.
-- Reuse the layout container, status, monogram and links from `src/components/ui.tsx`. The mobile navigation and résumé dialog live in src/components/controls.tsx.
-- Edit profile, contact links, journey and toolkit in `src/content/profile.ts`. Confirm the proposed contact email before launch.
-- Edit project summaries in `src/content/projects.ts`. Each entry generates a case study at `/work/[slug]`. The cover field selects original 16:9 artwork from public/images/covers for the homepage. Keep product screenshots in the case study. Subsequent images appear after the workflow explanation. Include accurate dimensions, alt text and a caption. Keep the separate flagship pending until verified material is supplied. While the flagship is pending, the teaser fills the reserved position without a detail route. Edit the teaser message and image path in the same file, or replace public/images/projects/flagship.png. Set the status to ready and supply a separate project with flagship placement to replace the teaser automatically.
-- Update PR links and certificates in `src/content/credentials.ts`. Only the configured paths below are linked when their files exist.
+## Edit content
 
-## Awaiting assets and review
+- Update the introduction, contact details, skills and journey in `src/content/profile.ts`. A non-null portrait record with a public image path, dimensions and alt text replaces the labeled temporary portrait.
+- Edit project metadata, demo conditions, source links, data flows and test commands in `src/content/projects.ts`. Keep homepage artwork under `public/images/covers` and genuine case screenshots under `public/images/projects`. Keep the teaser separate until a new flagship is ready.
+- The silent walkthroughs under `public/walkthroughs` use timed captures from local fictional fixtures. Update both formats, the numbered screenshots and English WebVTT together. The transcript uses the cue text. No student or mailbox access is needed.
+- Update merged pull requests and certificate metadata in `src/content/credentials.ts`. Serve only approved documents from `public/documents`. Both résumé actions use the same file. Public files remain accessible on GitHub and the website even when search engines honor the noindex header. Rebuild after changing a file.
+- Check image proportions and links when replacing assets. Keep the AS favicon and social preview in sync with the site.
 
-The six certificates are integrated for review. The unchanged master résumé is included under its public filename. Use approved images under `public/images/portrait` and `public/images/projects` with alt text and intrinsic pixel dimensions. Use synthetic demo data. Leave missing files out of the public directory.
+## Release and recovery
 
-Everything in `public` is served directly, even when ignored by Git. Keep private originals outside this folder. Review the resume for personal contact information and outdated projects. Place approved PDFs in `public/documents` and explicitly include only reviewed files in version control.
+Local builds and Vercel previews default to noindex with a disallowed robots policy and empty sitemap. Leave SITE_URL unset for reviews. VERCEL_ENV=production selects the existing HTTPS origin in `src/lib/seo.ts`. For a domain migration update that origin and verify the canonical and Open Graph URLs, sitemap and redirects together.
 
-Indexing is disabled by default. Review the design, content, assets and final URL before enabling it. No remote or deployment is configured.
-
-## Case study sources
-
-Project descriptions draw on the supplied brief and public repositories. Review links inside each case study point to the relevant documentation or source. Screenshots under `public/images/projects` come from the following sources.
-
-- [MailPulse sample inbox](https://github.com/singhanurag0317-bit/mailpulse/blob/main/docs/next-steps.webp) and [DevConnect matching board](https://github.com/singhanurag0317-bit/DevConnect/blob/main/docs/matching-preview.webp) are repository images with fictional data.
-- [Hostel Manager’s local sandbox](https://github.com/singhanurag0317-bit/Hostel-Manager/tree/main/PROJECT/persistent-preview) supplied the student workflow and administrator reply screenshots. The fictional room assignment and desk light complaint were exercised locally with SQLite. The hosted version is invite-only and uses Turso. The older sign-in screenshot is unused.
-- [MailPulse’s sample inbox](https://mailpulse-omega.vercel.app/demo), [DevConnect’s fictional dashboard](https://github.com/singhanurag0317-bit/DevConnect/blob/main/docs/dashboard-preview.webp), and [NoctraTech’s homepage](https://noctratech.me/) and [Services page](https://noctratech.me/services) supply the remaining views.
-- All five covers are original PNGs from the asset bundle. Next Image serves responsive WebP variants.
-
-No live mailbox, private student record or external enquiry was used.
-
-## Adding approved PDFs
-
-Copy only reviewed, public-safe files into `public/documents/`. Use the names below or change the paths in `src/content/profile.ts` and `src/content/credentials.ts`. Restart the development server or rebuild the static site after adding or removing a file.
-
-| Document | Expected filename |
-| --- | --- |
-| Résumé | anurag-singh-resume.pdf |
-| Deloitte via Forage | Deloitte Certificate.pdf |
-| GirlScript participation | GSSoC-2026-Certificate.pdf |
-| Infosys Springboard | html.pdf, css.pdf, bootstrap.pdf, js.pdf |
-
-Both résumé actions point to the same file when present. Otherwise they open an email request dialog. Certificate titles become PDF links individually. Before publication, open each PDF and confirm its contents. The build checks file presence only.
-
-## Milestone 5 · Motion, metadata and launch settings
-
-The server renders the content before any interaction. CSS view timelines add a short entrance to sections and project links where supported. Reduced motion turns off the transitions, smooth scrolling and entrance effects. Keep the responsive image widths in `src/components/work.tsx` in sync with the grid spans in `src/app/globals.css`.
-
-The homepage and case studies use `src/lib/seo.ts` for titles, descriptions and share metadata. The 1200 × 630 preview is `public/social.png`. The charcoal-backed AS icon is `public/favicon.svg`. Update both when the identity changes.
-
-- Leave `SITE_URL` unset for private review. This keeps indexing disabled, blocks crawlers in robots.txt, omits canonical URLs and produces an empty sitemap. The private preview uses its own host for the share image. Social crawlers cannot access authenticated previews.
-- Leave SITE_URL unset on Vercel previews. Rebuild and check the resulting canonical tags, social image, robots.txt and sitemap.xml. The sitemap includes the homepage and published projects. A pending flagship has no route.
-- The local performance measurements use a production build. The development-only portrait is excluded. The teaser is included. Measure again with the final portrait and approved launch assets.
+Only after approval, merge the tested change into main on singhanurag0317-bit/PORTFOLIO. The existing Vercel Git integration builds the release. Check the production alias, all four project routes, documents and robots policy. For an immediate rollback restore the previous successful deployment in that same project. Revert the corresponding Git commit on a branch, review and merge the revert to keep main consistent. Preserve history. The previous V2 baseline is d82ec21 and the earlier portfolio remains on backup/pre-v2-38cad49.

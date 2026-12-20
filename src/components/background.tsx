@@ -1,3 +1,4 @@
+import { CopyEmail } from "./controls";
 import { profile, skills, journey } from "@/content/profile";
 import { contributions, courses, primaryCertificates, type Certificate } from "@/content/credentials";
 import { availablePdf } from "@/lib/documents";
@@ -6,8 +7,16 @@ import "./background.css";
 
 function CertificateTitle({ item }: { item: Certificate }) {
   const pdf = availablePdf(item.pdf);
-  return pdf ? <a href={pdf}>{item.title} <small>PDF</small></a> : item.title;
+  return pdf ? <a href={pdf}>{item.title} <small>· PDF</small></a> : item.title;
 }
+
+const examples: Record<string, string> = {
+  "Next.js": "/work/mailpulse",
+  "Authentication and authorization": "/work/hostel-manager",
+  SQL: "/work/hostel-manager",
+  MongoDB: "/work/devconnect",
+  "Testing fundamentals": contributions[0].url,
+};
 
 export function Background() {
   return (
@@ -27,7 +36,7 @@ export function Background() {
             <div key={category}>
               <dt>{category}</dt>
               <dd>
-                <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
+                <ul>{items.map(item => <li key={item}>{examples[item] ? <a href={examples[item]}>{item}</a> : item}</li>)}</ul>
               </dd>
             </div>
           ))}
@@ -50,9 +59,9 @@ export function Background() {
       <section className="bio" aria-labelledby="source-title">
         <h2 id="source-title">Open source</h2>
         <ul className="contributions">
-          {contributions.map(({ project, change, url }) => (
+          {contributions.map(({ project, change, url, merged }) => (
             <li key={project}>
-              <h3>{project}</h3>
+              <div><h3>{project}</h3><small className="text-accent">Merged · {merged}</small></div>
               <p>{change}</p>
               <TextLink href={url}><span className="sr-only">{project} pull request </span>PR #{url.split("/").pop()}</TextLink>
             </li>
@@ -90,7 +99,8 @@ export function Background() {
       <section className="bio" id="contact" tabIndex={-1} aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <a className="email" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <div className="flex gap-x-8">
+        <div className="flex flex-wrap items-center gap-x-8">
+          <CopyEmail />
           {Object.entries(profile.social).map(([name, href]) =>
             <TextLink key={name} href={href}>{name}</TextLink>
           )}

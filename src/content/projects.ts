@@ -15,11 +15,14 @@ export type Project = {
   decision: string;
   workflow: string;
   verification: string;
-  evidence: string;
+  flow: string[];
+  sources: [string, string][];
+  testCommand: string;
+  walkthrough?: string;
   siteLabel?: string;
 };
 
-export type SupportingProject = Project & { placement: "supporting"; cover: string };
+export type SupportingProject = Project & { placement: "supporting"; cover: string; highlights: string[]; availability: string };
 export type FeaturedProject = Project & { placement: "flagship" };
 export type Flagship = { status: "pending" } |
   { status: "ready"; project: FeaturedProject };
@@ -42,7 +45,7 @@ export const supportingProjects: SupportingProject[] = [
     stack: ["Next.js", "TypeScript", "Supabase", "Gmail API", "Expo"],
     repository: "https://github.com/singhanurag0317-bit/mailpulse",
     website: "https://mailpulse-omega.vercel.app/demo",
-    access: "Single-owner dashboard. The sample inbox uses fictional messages.",
+    access: "Six fictional emails. No sign-in or mailbox connection required.",
     siteLabel: "Try sample inbox",
     screenshots: [
       {
@@ -57,10 +60,19 @@ export const supportingProjects: SupportingProject[] = [
       },
     ],
     contribution: "I built a dashboard for reviewing hiring emails across several Gmail accounts. The challenge was deciding which messages need attention while keeping each decision easy to check.",
-    workflow: "An interview invitation can suggest a next step. The reader sees the phrase that triggered it, opens the original email and decides whether to update the application tracker.",
-    decision: "The shared TypeScript package scores mail and extracts dates. A delivery failure takes priority over a quoted application, so a bounced submission doesn’t look like a successful one.",
-    verification: "The repository includes scoring tests. English phrase matching can miss context, and live Gmail and Android integrations remain unverified.",
-    evidence: "/#try-the-sample-inbox-no-account-needed",
+    workflow: "Open the sample inbox and choose Next steps. Compare the highlighted phrase with the suggested stage. The user confirms the status before it enters the application tracker.",
+    decision: "Rules make false positives visible. A delivery failure overrides quoted application text. On a retry, sync updates the thread by account and Gmail thread ID to avoid duplicates.",
+    verification: "All 20 shared tests passed locally, including withdrawn offers and misleading subject lines. The live integration requests Gmail modify and send permissions and stores encrypted refresh tokens. Live Gmail and Android still need a controlled test.",
+    highlights: ["Next.js", "Supabase"],
+    availability: "Sample demo",
+    flow: ["Gmail threads", "Normalize messages", "Score & classify", "Review in tracker"],
+    testCommand: "cd packages/shared && npm install --workspaces=false && npm test --workspaces=false",
+    sources: [
+      ["Scoring rules", "packages/shared/src/priority.ts"],
+      ["Hiring signals", "packages/shared/src/hiring.ts"],
+      ["Thread sync", "apps/web/src/lib/sync-engine.ts"],
+      ["Engine tests", "packages/shared/src/__tests__/engine.test.ts"],
+    ],
   },
   {
     placement: "supporting",
@@ -86,10 +98,20 @@ export const supportingProjects: SupportingProject[] = [
       },
     ],
     contribution: "I built a shared record of bed assignments, complaints, notices and rent status. Students need access to their own records while administrators manage the whole hostel.",
-    workflow: "An administrator assigns a bed. The student can then report a faulty light, and the administrator’s reply and resolution appear in the student’s account.",
-    decision: "The hosted version moved beyond the original browser-local prototype. A Vercel Function checks sessions, roles and ownership. Turso enforces one student per bed, even when two people try to assign it.",
-    verification: "The documented integration test uses fictional records to check conflicting assignments, persistence, complaint resolution and isolation between students.",
-    evidence: "/blob/main/docs/hostel-manager-walkthrough.md",
+    workflow: "An administrator assigns a bed. A student reports a broken light and sees the reply after the repair. The local walkthrough uses fictional records and SQLite.",
+    decision: "The first prototype stored records in the browser. The hosted app checks an eight-hour session, role and record ownership on the server. A unique bed reference lets the database reject conflicting assignments even if both requests initially see a vacancy.",
+    verification: "The local HTTP test passed for persistence, conflicting assignments, complaint updates and student isolation. This does not establish how concurrent requests behave on hosted Turso. Rent status is tracked without taking payments.",
+    highlights: ["Node.js", "Turso/libSQL"],
+    availability: "Invite-only",
+    walkthrough: "1:03",
+    flow: ["Room", "Many beds", "One student per bed", "Student complaints"],
+    testCommand: "node --test PROJECT/persistent-preview/app.test.mjs",
+    sources: [
+      ["Hosted schema", "PROJECT/hosted-release/schema.mjs"],
+      ["Access checks", "PROJECT/hosted-release/application.mjs"],
+      ["Sandbox test", "PROJECT/persistent-preview/app.test.mjs"],
+      ["Walkthrough", "docs/hostel-manager-walkthrough.md"],
+    ],
   },
   {
     placement: "supporting",
@@ -99,7 +121,7 @@ export const supportingProjects: SupportingProject[] = [
     summary: "Developers can share engineering notes, find teammates by skill and availability, and review requests to join a project.",
     stack: ["Node.js", "Express", "MongoDB", "Mongoose", "EJS"],
     repository: "https://github.com/singhanurag0317-bit/DevConnect",
-    access: "Local demo. Requires Node.js and MongoDB.",
+    access: "Watch the local fixture demo without signing in. Persistent projects require MongoDB.",
     screenshots: [
       {
         src: "/images/projects/matching-preview.webp", width: 1366, height: 1633,
@@ -113,10 +135,21 @@ export const supportingProjects: SupportingProject[] = [
       },
     ],
     contribution: "I built a place to publish engineering notes and recruit collaborators. Finding someone with the right skills is only part of the problem. They also need time for the project.",
-    workflow: "A developer compares a brief with their skills, role and available hours, then requests a spot. The owner reviews the request and decides whether to accept it.",
-    decision: "The ranking uses only preferences both sides supply. Leaving weekly hours blank has a different effect from entering zero. MongoDB checks ownership, request status and remaining capacity in one update.",
-    verification: "The repository includes project integration tests that require MongoDB. The local demo uses fictional teams. Its fit score explains the ranking and cannot predict whether someone will join.",
-    evidence: "/blob/main/docs/MATCHING.md",
+    workflow: "The score is 100 × the weighted sum of available factors divided by their active weights. Skills carry 70, role 20 and hours 10. For Campus atlas, one of two skills, the right role and two of four hours earn 35 + 20 + 5 = 60%.",
+    decision: "Blank hours remove that factor. Zero hours keep it at zero points. An owner can accept or decline a pending request. A conditional MongoDB update checks ownership, status and available places together. Indexes support recent, owner and applicant views.",
+    verification: "All 13 local tests passed, including the 60% example and invalid hours. The fixture board runs without an account. Testing simultaneous acceptances still requires a separate MongoDB instance.",
+    highlights: ["Express", "MongoDB", "EJS"],
+    availability: "Local demo",
+    walkthrough: "0:36",
+    flow: ["Preferences", "Express route", "Weighted ranking", "EJS results"],
+    testCommand: "npm ci && npm test",
+    sources: [
+      ["Ranking algorithm", "services/matchingService.js"],
+      ["Request updates", "routes/projects.js"],
+      ["Indexes", "models/Project.js"],
+      ["Matching tests", "tests/matching.test.js"],
+      ["MongoDB tests", "tests/projects.test.js"],
+    ],
   },
   {
     placement: "supporting",
@@ -141,11 +174,18 @@ export const supportingProjects: SupportingProject[] = [
         caption: "The Services page helps visitors narrow down what they need before making an enquiry.",
       },
     ],
-    contribution: "As founder, I wanted visitors to understand what NoctraTech offers and have a direct way to describe a project. I built the site and its enquiry workflow.",
-    workflow: "Visitors can explore services and work before sending their name, email, business name and a project description through the enquiry form.",
-    decision: "The Next.js homepage combines reusable hero and contact sections. A server-side route validates the enquiry and handles email delivery, keeping mail configuration out of the browser.",
-    verification: "The public homepage and the mail route source were reviewed. No enquiry was submitted, so delivery remains unverified.",
-    evidence: "/blob/main/src/app/api/send-mail/route.ts",
+    contribution: "As founder, I developed the entire NoctraTech website in December 2025. I built the service pages and the enquiry flow so visitors could describe a project directly.",
+    workflow: "A visitor enters a name, email, business and project description. The server trims the fields, checks the address and sends the message to the company inbox with the visitor as the reply address.",
+    decision: "The server reads mail credentials from the environment. It returns 400 for incomplete or invalid input, 503 for missing configuration and 502 for transport failure. The route has no built-in rate limiter.",
+    verification: "The homepage and Services page opened without signing in. Four local checks covered validation, missing settings, successful handoff and failure using a simulated transport. Real inbox delivery remains unverified.",
+    highlights: ["Next.js", "TypeScript"],
+    availability: "Website",
+    flow: ["Enquiry form", "Next.js route", "Validate fields", "Mail transport"],
+    testCommand: "node tests/enquiry.mjs ../noctratech-web",
+    sources: [
+      ["Enquiry route", "src/app/api/send-mail/route.ts"],
+      ["Mobile contact form PR", "https://github.com/singhanurag0317-bit/noctratech-web/pull/2"],
+    ],
   },
 ];
 
