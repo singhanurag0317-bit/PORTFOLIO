@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+*.log
+.DS_Store
+public/documents/*.pdf
+!public/documents/Deloitte Certificate.pdf
+!public/documents/GSSoC-2026-Certificate.pdf
+!public/documents/bootstrap.pdf
+!public/documents/css.pdf
+!public/documents/html.pdf
+!public/documents/js.pdf
+!public/documents/anurag-singh-resume.pdf

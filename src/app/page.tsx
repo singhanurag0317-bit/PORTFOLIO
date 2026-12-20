@@ -1,0 +1,60 @@
+import { Background, SiteFooter } from "@/components/background";
+import { availablePdf } from "@/lib/documents";
+import Image from "next/image";
+import { Arrow, Container, Monogram } from "@/components/ui";
+import { Navigation, Resume } from "@/components/controls";
+import { profile } from "@/content/profile";
+import { WorkGrid } from "@/components/work";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(profile.name + " — " + profile.role, profile.intro, "/");
+
+async function Portrait() {
+  const photo = profile.portrait;
+  const placeholder = !photo
+    ? (await import("./temporary.png")).default : null;
+  return (
+    <figure>
+      <div className="portrait">
+        {(photo || placeholder) && <Image src={photo?.src ?? placeholder!} alt={photo?.alt ?? ""}
+          fill preload sizes="(max-width: 564px) 88vw, (max-width: 740px) 496px, (max-width: 1440px) 34vw, 480px" />}
+      </div>
+      {placeholder && <figcaption>Temporary portrait</figcaption>}
+    </figure>
+  );
+}
+
+export default function Home() {
+  const pdf = availablePdf(profile.resume);
+  return (
+    <Container>
+      <header>
+        <a href="#" aria-label="Anurag Singh home"><Monogram /></a>
+        <Navigation pdf={pdf} />
+      </header>
+      <main id="content" tabIndex={-1}>
+        <section id="home" className="hero" aria-labelledby="name">
+          <div>
+            <h1 id="name">{profile.name}</h1>
+            <p className="role">{profile.role}</p>
+            <p className="intro">{profile.intro}</p>
+            <div className="actions">
+              <a href="#work" className="action primary">Explore work <Arrow /></a>
+              <Resume hero pdf={pdf} />
+            </div>
+          </div>
+          <Portrait />
+        </section>
+        <section id="work" aria-labelledby="work-title" tabIndex={-1}>
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="work-title">Selected work</h2>
+            <a className="work-link" href={profile.social.GitHub + "?tab=repositories"}>View all work <Arrow /></a>
+          </div>
+          <WorkGrid />
+        </section>
+        <Background />
+      </main>
+      <SiteFooter />
+    </Container>
+  );
+}
