@@ -1,4 +1,4 @@
-import { CopyEmail } from "./controls";
+import { ContactForm, CopyEmail } from "./controls";
 import { profile, skills, journey } from "@/content/profile";
 import { contributions, courses, primaryCertificates, type Certificate } from "@/content/credentials";
 import { availablePdf } from "@/lib/documents";
@@ -17,6 +17,12 @@ const examples: Record<string, string> = {
   MongoDB: "/work/devconnect",
   "Testing fundamentals": contributions[0].url,
 };
+
+function contactAction() {
+  const id = process.env.FORMSPREE_FORM_ID ?? "mbgyzdnp";
+  if (id && /^[a-zA-Z0-9_-]+$/.test(id)) return `https://formspree.io/f/${id}`;
+  return process.env.RESEND_API_KEY && process.env.CONTACT_FROM ? "/api/contact" : null;
+}
 
 export function Background() {
   return (
@@ -97,14 +103,17 @@ export function Background() {
       </section>
 
       <section className="bio" id="contact" tabIndex={-1} aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <a className="email" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <div className="flex flex-wrap items-center gap-x-8">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <a className="email" href={`mailto:${profile.email}`}>{profile.email}</a>
           <CopyEmail />
-          {Object.entries(profile.social).map(([name, href]) =>
-            <TextLink key={name} href={href}>{name}</TextLink>
-          )}
+          <div className="profiles">
+            {Object.entries(profile.social).map(([name, href]) =>
+              <TextLink key={name} href={href}>{name}</TextLink>
+            )}
+          </div>
         </div>
+        <ContactForm action={contactAction()} />
       </section>
     </>
   );

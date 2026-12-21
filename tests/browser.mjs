@@ -79,6 +79,56 @@ try {
     assert.equal(response.status(), 308);
     assert.equal(response.headers().location, "/" + target);
   }
+  // Intercept every provider request so tests never send mail.
+  const attempts = [];
+  await page.route(/(formspree\.io\/f\/|\/api\/contact)/, route => {
+    if (route.request().url().startsWith("https://formspree.io/")) {
+      const data = route.request().postData();
+      assert.match(data, /name="message"\r\n\r\nPortfolio enquiry test/);
+      assert.match(data, /name="email"\r\n\r\nvisitor@example.com/);
+      attempts.push({ email: "visitor@example.com" });
+    } else {
+      attempts.push(route.request().postDataJSON());
+    }
+    if (attempts.length === 1) return route.abort("failed");
+    if (attempts.length === 2) return route.fulfill({ status: 400, body: "" });
+    if (attempts.length === 3) return route.fulfill({ status: 429, body: "" });
+    return route.fulfill({ json: { ok: attempts.length === 5, success: attempts.length === 5 } });
+  });
+  const contact = page.locator("#contact form");
+  const send = contact.getByRole("button", { name: /Send message|Continue in Gmail/ });
+  const message = contact.getByLabel("Message", { exact: true });
+  await send.click();
+  assert.equal(attempts.length, 0);
+  await contact.getByLabel("Name").fill("Test visitor");
+  await contact.getByLabel("Email").fill("visitor@example.com");
+  await message.fill("   ");
+  await send.click();
+  await contact.getByText(/Please enter/).waitFor();
+  await message.fill("Portfolio enquiry test");
+  if ((await send.innerText()).includes("Gmail")) {
+    await page.evaluate(() => { globalThis.open = url => { globalThis.draft = url; }; });
+    await send.click();
+    const draft = new globalThis.URL(await page.evaluate(() => globalThis.draft));
+    assert.equal(draft.origin, "https://mail.google.com");
+    assert.equal(draft.searchParams.get("to"), await contact.locator("xpath=..").locator(".email").innerText());
+    assert.match(draft.searchParams.get("body"), /Portfolio enquiry test/);
+    assert.equal(attempts.length, 0);
+  } else {
+    await send.click();
+    await contact.getByText(/confirm delivery/).waitFor();
+    await contact.getByRole("button", { name: /Open in email app/ }).waitFor();
+    for (const pattern of [/Check your name/, /wait a moment/, /confirm delivery/]) {
+      await send.click();
+      await contact.getByText(pattern).waitFor();
+    }
+    assert.equal(await message.inputValue(), "Portfolio enquiry test");
+    await send.click();
+    await contact.getByText(/Message sent/).waitFor();
+    assert.equal(await message.inputValue(), "");
+    assert.equal(attempts.length, 5);
+    assert.equal(attempts[1].email, "visitor@example.com");
+  }
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

@@ -12,9 +12,12 @@ export const profile = {
   email: "singhanurag0317@gmail.com",
   social: {
     GitHub: "https://github.com/singhanurag0317-bit",
+    LeetCode: "https://leetcode.com/u/Anurag151206/",
     LinkedIn: "https://www.linkedin.com/in/anurag-singh-121733238/",
+    X: "https://x.com/Anurag_jadon15",
+    Instagram: "https://www.instagram.com/anurag_jadon15/",
   },
-  portrait: null as Artwork | null,
+  portrait: { src: "/images/portrait/anurag.jpg", alt: "Anurag Singh", width: 1254, height: 1254 } satisfies Artwork,
   resume: "/documents/anurag-singh-resume.pdf" as Pdf,
 };
 

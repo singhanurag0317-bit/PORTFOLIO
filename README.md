@@ -34,3 +34,20 @@ For the optional contact-route check, place a trusted checkout of singhanurag031
 Local builds and Vercel previews default to noindex with a disallowed robots policy and empty sitemap. Leave SITE_URL unset for reviews. VERCEL_ENV=production selects the existing HTTPS origin in `src/lib/seo.ts`. For a domain migration update that origin and verify the canonical and Open Graph URLs, sitemap and redirects together.
 
 Only after approval, merge the tested change into main on singhanurag0317-bit/PORTFOLIO. The existing Vercel Git integration builds the release. Check the production alias, all four project routes, documents and robots policy. For an immediate rollback restore the previous successful deployment in that same project. Revert the corresponding Git commit on a branch, review and merge the revert to keep main consistent. Preserve history. The previous V2 baseline is d82ec21 and the earlier portfolio remains on backup/pre-v2-38cad49.
+
+### Contact delivery
+
+The default public Formspree ID is `mbgyzdnp`. To change it, set
+`FORMSPREE_FORM_ID` to the public ID after `https://formspree.io/f/`.
+The form sends directly to this destination and requests JSON confirmation.
+The public form ID is visible in the rendered page.
+
+Alternatively, set that ID to an empty string and configure both server-only variables
+`RESEND_API_KEY` and `CONTACT_FROM` for a verified Resend sender. The API
+uses the portfolio email as the fixed destination and the visitor's email
+as the reply address. Never commit provider credentials.
+
+Rebuild after changing configuration because the homepage is prerendered.
+Without either configuration the form prepares an email draft. Browser
+tests intercept submissions, so separately confirm inbox receipt before
+claiming delivery. No provider is retried automatically.

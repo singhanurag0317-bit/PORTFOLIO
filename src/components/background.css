@@ -60,7 +60,23 @@ main > section.bio {
 .certificates small { color: var(--color-accent); font-size: .85rem; }
 .certificates a, .email:hover, .colophon a:hover { text-decoration: underline; text-underline-offset: .2em; }
 #interests-title + p { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.95rem, 3.5vw, 3.25rem); letter-spacing: -.01em; }
-.email { display: inline-block; color: var(--color-accent); margin: .45em 0 .2em; font-size: clamp(1rem, 5.5vw, 5rem); letter-spacing: -.045em; overflow-wrap: anywhere; max-width: 100%; min-height: 44px; }
+#contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 6%; }
+.profiles { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: 1.2rem; }
+.contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; font-size: 1rem; }
+.contact-form label { display: grid; gap: .35rem; color: var(--color-copy); }
+.contact-form :is(input, textarea) {
+  width: 100%; min-width: 0; padding: .55rem 0; min-height: 44px;
+  color: var(--color-ink); border-bottom: 1px solid #777772; border-radius: 0;
+}
+.contact-form :is(input, textarea):focus { border-color: var(--color-accent); }
+.contact-form textarea { resize: vertical; }
+.contact-form label:last-of-type, .contact-form .form-end { grid-column: 1 / -1; }
+.contact-form .action { font-size: 1rem; padding-inline: 1.2rem; width: fit-content; }
+.contact-form p { font-size: .9rem; color: var(--color-copy); margin-top: .7rem; }
+.contact-form button:disabled { opacity: .7; cursor: wait; }
+@media (max-width: 880px) { #contact { grid-template-columns: minmax(0, 1fr); } .email { font-size: min(6.45vw, 2.25rem); margin-top: .8em; } }
+@media (max-width: 520px) { .contact-form { grid-template-columns: minmax(0, 1fr); } }
+.email { display: inline-block; color: var(--color-accent); margin: .45em 0 .2em; font-size: clamp(1rem, 2.9vw, 2.6rem); letter-spacing: -.045em; overflow-wrap: anywhere; max-width: 100%; min-height: 44px; }
 footer.colophon { display: flex; align-items: center; gap: 1rem; padding-block: 1.25rem; }
 .colophon a { display: inline-flex; align-items: center; min-height: 44px; }
 .colophon a:last-child { margin-left: auto; }
@@ -76,7 +92,7 @@ footer.colophon { display: flex; align-items: center; gap: 1rem; padding-block: 
   .contributions p { grid-column: 1 / -1; }
   .contributions a { grid-area: 1 / 2; }
   .certificates li { flex-direction: column; }
-  .email { font-size: min(6.45vw, 2.25rem); margin-top: .8em; }
+
   footer.colophon { gap: .6rem; font-size: .875rem; }
   .colophon span { font-size: .875rem; }
 }

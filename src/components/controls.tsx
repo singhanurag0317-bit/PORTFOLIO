@@ -67,3 +67,95 @@ export function Navigation({ pdf }: { pdf: string | null }) {
     </nav>
   );
 }
+
+export function ContactForm({ action }: { action: string | null }) {
+  const direct = Boolean(action);
+  const formspree = action?.startsWith("https://formspree.io/f/");
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
+  const [failed, setFailed] = useState(false);
+
+  function openDraft(form: HTMLFormElement, gmail = false) {
+    const fields = new FormData(form);
+    const body = [fields.get("message"), "", fields.get("name"), fields.get("email")].join("\r\n");
+    if (gmail) {
+      const params = new URLSearchParams({ view: "cm", fs: "1", to: profile.email, su: "Portfolio enquiry", body });
+      window.open(`https://mail.google.com/mail/?${params}`, "_blank", "noopener,noreferrer");
+      return;
+    }
+    window.location.href = `mailto:${profile.email}?subject=Portfolio%20enquiry&body=${encodeURIComponent(body)}`;
+  }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+    setFailed(false);
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    if (fields.get("_honey") || fields.get("_gotcha")) return;
+    const name = String(fields.get("name")).trim();
+    const message = String(fields.get("message")).trim();
+    if (!name || !message) {
+      setStatus("Please enter your name and a message.");
+      form.querySelector<HTMLElement>(name ? "textarea" : "input")?.focus();
+      return;
+    }
+    if (!action) {
+      openDraft(form, true);
+      setStatus("Review the draft and press Send in Gmail.");
+      return;
+    }
+    setSending(true);
+    setStatus("");
+    try {
+      fields.set("name", name);
+      fields.set("message", message);
+      const response = await fetch(action, {
+        method: "POST",
+        headers: formspree ? { Accept: "application/json" } : { "Content-Type": "application/json" },
+        body: formspree ? fields : JSON.stringify(Object.fromEntries(fields)),
+        signal: AbortSignal.timeout(25000),
+      });
+      const result = await response.json().catch(() => null);
+      const accepted = formspree ? result?.ok === true : result?.success === true;
+      if (!response.ok || !accepted) {
+        setFailed(true);
+        if (response.status === 429) setStatus("Please wait a moment before sending again.");
+        else if (response.status === 400) setStatus("Check your name, email address and message.");
+        else setStatus("Couldn’t confirm delivery. Your message is still here.");
+        return;
+      }
+      form.reset();
+      setStatus("Message sent. Thanks for getting in touch.");
+    } catch {
+      setFailed(true);
+      setStatus("Couldn’t confirm delivery. Your message is still here.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <form className="contact-form" aria-label="Send a message" method="post" action={action ?? "/api/contact"} onSubmit={submit}>
+      <label>Name<input name="name" autoComplete="name" maxLength={100} required readOnly={sending} /></label>
+      <label>Email<input type="email" name="email" autoComplete="email" maxLength={254} required readOnly={sending} /></label>
+      <label>Message<textarea name="message" rows={3} maxLength={3000} required readOnly={sending} /></label>
+      <input type="text" name={formspree ? "_gotcha" : "_honey"} hidden tabIndex={-1} autoComplete="off" />
+      {formspree && <input type="hidden" name="subject" value="Portfolio enquiry" />}
+      <div className="form-end">
+        <button className="action primary" type="submit" disabled={sending}>
+          {!direct ? "Continue in Gmail" : sending ? "Sending…" : "Send message"} <Arrow />
+        </button>
+        <p role="status">{status || (!direct && "Review and send your message in your email app.")}</p>
+        <div className="flex flex-wrap gap-x-5">
+          {failed && <button type="button" className="text-link" onClick={event => openDraft(event.currentTarget.form!, true)}>
+            Open in Gmail <Arrow />
+          </button>}
+          {(!direct || failed) && <button type="button" className="text-link" onClick={event => { setStatus(""); openDraft(event.currentTarget.form!); }}>
+            Open in email app <Arrow />
+          </button>}
+        </div>
+      </div>
+    </form>
+  );
+}
