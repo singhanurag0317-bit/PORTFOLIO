@@ -101,6 +101,11 @@ try {
   await send.click();
   assert.equal(attempts.length, 0);
   await contact.getByLabel("Name").fill("Test visitor");
+  assert.equal(await message.evaluate(field => field.maxLength), 3000);
+  await message.fill("Portfolio enquiry test");
+  await contact.getByLabel("Email").fill("visitor@example");
+  await send.click();
+  assert.equal(attempts.length, 0);
   await contact.getByLabel("Email").fill("visitor@example.com");
   await message.fill("   ");
   await send.click();
@@ -123,7 +128,8 @@ try {
       await contact.getByText(pattern).waitFor();
     }
     assert.equal(await message.inputValue(), "Portfolio enquiry test");
-    await send.click();
+    // Two submissions in the same task must produce just one request.
+    await contact.evaluate(form => { form.requestSubmit(); form.requestSubmit(); });
     await contact.getByText(/Message sent/).waitFor();
     assert.equal(await message.inputValue(), "");
     assert.equal(attempts.length, 5);

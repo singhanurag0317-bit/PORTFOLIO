@@ -11,7 +11,10 @@ main > section.bio {
 }
 .split h2 { text-wrap: balance; }
 .statement { font-size: clamp(1.5rem, 2.85vw, 2.6rem); letter-spacing: -.035em; line-height: 1.24; text-wrap: pretty; }
-.body-copy { margin-top: 1.35rem; max-width: 58ch; line-height: 1.6; }
+.philosophy { max-width: 18ch; margin-top: 1rem; color: var(--color-accent); line-height: 1.55; }
+#about .statement { font-size: clamp(1.4rem, 2.25vw, 2rem); line-height: 1.35; }
+.body-copy a { text-decoration: underline; text-underline-offset: .2em; color: var(--color-accent); }
+.body-copy { margin-top: 1.1rem; max-width: 58ch; line-height: 1.6; }
 .body-copy, .skills-list dd, .journey p, .contributions p { color: var(--color-copy); }
 .skills-list { margin-top: clamp(1.25rem, 3vw, 2.5rem); }
 .skills-list > div {
@@ -21,7 +24,8 @@ main > section.bio {
   padding-block: 1.25rem;
   border-top: 1px solid var(--color-divider);
 }
-.skills-list > div:last-child { padding-bottom: 0; }
+.skills-list > div:last-child { padding-bottom: 0; border-top: 1px dashed var(--color-rule); }
+.skills-list > div:last-child dt { color: var(--color-copy); font-weight: 500; }
 .skills-list dt {
   font-size: clamp(1.15rem, 1.8vw, 1.5rem);
   font-weight: 600;
@@ -59,7 +63,7 @@ main > section.bio {
 .certificates li span { white-space: nowrap; }
 .certificates small { color: var(--color-accent); font-size: .85rem; }
 .certificates a, .email:hover, .colophon a:hover { text-decoration: underline; text-underline-offset: .2em; }
-#interests-title + p { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.95rem, 3.5vw, 3.25rem); letter-spacing: -.01em; }
+#interests-title + p { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.75rem, 2.9vw, 2.65rem); letter-spacing: -.01em; }
 #contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 6%; }
 .profiles { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: 1.2rem; }
 .contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; font-size: 1rem; }
@@ -69,8 +73,9 @@ main > section.bio {
   color: var(--color-ink); border-bottom: 1px solid #777772; border-radius: 0;
 }
 .contact-form :is(input, textarea):focus { border-color: var(--color-accent); }
+.message-field small { font-size: .875rem; color: var(--color-muted); }
 .contact-form textarea { resize: vertical; }
-.contact-form label:last-of-type, .contact-form .form-end { grid-column: 1 / -1; }
+.contact-form .message-field, .contact-form .form-end { grid-column: 1 / -1; }
 .contact-form .action { font-size: 1rem; padding-inline: 1.2rem; width: fit-content; }
 .contact-form p { font-size: .9rem; color: var(--color-copy); margin-top: .7rem; }
 .contact-form button:disabled { opacity: .7; cursor: wait; }
@@ -82,6 +87,7 @@ footer.colophon { display: flex; align-items: center; gap: 1rem; padding-block: 
 .colophon a:last-child { margin-left: auto; }
 @media (max-width: 880px) {
   .split { grid-template-columns: 1fr; }
+  .philosophy { max-width: none; text-wrap: balance; }
   .certificates li { flex-wrap: wrap; }
 }
 @media (max-width: 740px) {
@@ -99,3 +105,9 @@ footer.colophon { display: flex; align-items: center; gap: 1rem; padding-block: 
 .skills-list a { text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: .22em; }
 .skills-list a:hover { color: var(--color-accent); }
 .certificates small { margin-left: .3em; }
+
+@container (width < 16rem) {
+  .contributions li { grid-template-columns: 1fr; }
+  .contributions a { grid-area: auto; }
+  footer.colophon { flex-wrap: wrap; }
+}

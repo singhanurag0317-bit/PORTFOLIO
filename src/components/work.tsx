@@ -35,7 +35,7 @@ export function WorkGrid() {
     <>
       {flagship.status === "ready" ? <WorkLink project={flagship.project} sizes={coverSizes.featured} /> :
         <div className="flagship-teaser">
-          <Image src={teaser.image} alt="" fill loading="eager" fetchPriority="high" sizes={coverSizes.featured} />
+          <Image src={teaser.image} alt="" fill sizes={coverSizes.featured} />
           <p>{teaser.message}</p>
         </div>}
       <div className="work-grid">

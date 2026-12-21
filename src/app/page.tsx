@@ -5,9 +5,25 @@ import { Arrow, Container, Monogram } from "@/components/ui";
 import { Navigation, Resume } from "@/components/controls";
 import { profile } from "@/content/profile";
 import { WorkGrid } from "@/components/work";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, site } from "@/lib/seo";
 
-export const metadata = pageMetadata(profile.name + " — " + profile.role, profile.intro, "/");
+export const metadata = pageMetadata(
+  "Anurag Singh — Full-Stack Developer",
+  "Anurag Singh is a full-stack developer and Computer Science undergraduate at GLA University. Explore his software projects, engineering decisions and open-source contributions.",
+  "/",
+);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  homeLocation: { "@type": "Place", name: profile.location },
+  affiliation: { "@type": "CollegeOrUniversity", name: "GLA University" },
+  sameAs: Object.values(profile.social),
+  url: site?.href,
+  image: site && profile.portrait ? new URL(profile.portrait.src, site).href : undefined,
+};
 
 async function Portrait() {
   const photo = profile.portrait;
@@ -17,7 +33,7 @@ async function Portrait() {
     <figure>
       <div className="portrait">
         {(photo || placeholder) && <Image src={photo?.src ?? placeholder!} alt={photo?.alt ?? ""}
-          fill preload sizes="(max-width: 564px) 88vw, (max-width: 740px) 496px, (max-width: 1440px) 34vw, 480px" />}
+          fill preload fetchPriority="high" sizes="(max-width: 564px) 88vw, (max-width: 740px) 496px, (max-width: 1440px) 34vw, 480px" />}
       </div>
       {placeholder && <figcaption>Temporary portrait</figcaption>}
     </figure>
@@ -28,6 +44,9 @@ export default function Home() {
   const pdf = availablePdf(profile.resume);
   return (
     <Container>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(person).replace(/</g, "\\u003c"),
+      }} />
       <header>
         <a href="#" aria-label="Anurag Singh home"><Monogram /></a>
         <Navigation pdf={pdf} />
@@ -38,6 +57,7 @@ export default function Home() {
             <h1 id="name">{profile.name}</h1>
             <p className="role">{profile.role}</p>
             <p className="intro">{profile.intro}</p>
+            <p className="education">{profile.education}</p>
             <div className="actions">
               <a href="#work" className="action primary">Explore work <Arrow /></a>
               <Resume hero pdf={pdf} />

@@ -71,6 +71,7 @@ export function Navigation({ pdf }: { pdf: string | null }) {
 export function ContactForm({ action }: { action: string | null }) {
   const direct = Boolean(action);
   const formspree = action?.startsWith("https://formspree.io/f/");
+  const inFlight = useRef(false);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
   const [failed, setFailed] = useState(false);
@@ -88,7 +89,7 @@ export function ContactForm({ action }: { action: string | null }) {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending) return;
+    if (inFlight.current) return;
     setFailed(false);
     const form = event.currentTarget;
     const fields = new FormData(form);
@@ -105,6 +106,7 @@ export function ContactForm({ action }: { action: string | null }) {
       setStatus("Review the draft and press Send in Gmail.");
       return;
     }
+    inFlight.current = true;
     setSending(true);
     setStatus("");
     try {
@@ -131,6 +133,7 @@ export function ContactForm({ action }: { action: string | null }) {
       setFailed(true);
       setStatus("Couldn’t confirm delivery. Your message is still here.");
     } finally {
+      inFlight.current = false;
       setSending(false);
     }
   }
@@ -138,15 +141,15 @@ export function ContactForm({ action }: { action: string | null }) {
   return (
     <form className="contact-form" aria-label="Send a message" method="post" action={action ?? "/api/contact"} onSubmit={submit}>
       <label>Name<input name="name" autoComplete="name" maxLength={100} required readOnly={sending} /></label>
-      <label>Email<input type="email" name="email" autoComplete="email" maxLength={254} required readOnly={sending} /></label>
-      <label>Message<textarea name="message" rows={3} maxLength={3000} required readOnly={sending} /></label>
+      <label>Email<input type="email" name="email" pattern=".+@.+[.].+" title="Enter an email address such as name@example.com" autoComplete="email" maxLength={254} required readOnly={sending} /></label>
+      <div className="message-field"><label>Message<textarea aria-describedby="message-limit" name="message" rows={3} maxLength={3000} required readOnly={sending} /></label><small id="message-limit">Up to 3,000 characters</small></div>
       <input type="text" name={formspree ? "_gotcha" : "_honey"} hidden tabIndex={-1} autoComplete="off" />
       {formspree && <input type="hidden" name="subject" value="Portfolio enquiry" />}
       <div className="form-end">
         <button className="action primary" type="submit" disabled={sending}>
           {!direct ? "Continue in Gmail" : sending ? "Sending…" : "Send message"} <Arrow />
         </button>
-        <p role="status">{status || (!direct && "Review and send your message in your email app.")}</p>
+        <p role="status" aria-atomic="true">{sending ? <span className="sr-only">Sending…</span> : status || (!direct && "Review and send your message in your email app.")}</p>
         <div className="flex flex-wrap gap-x-5">
           {failed && <button type="button" className="text-link" onClick={event => openDraft(event.currentTarget.form!, true)}>
             Open in Gmail <Arrow />

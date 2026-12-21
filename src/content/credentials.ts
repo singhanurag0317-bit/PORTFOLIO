@@ -2,8 +2,8 @@ import type { Pdf } from "./profile";
 
 export const contributions = [
   { project: "Cara", merged: "Aug 2026", change: "Blocked cancellation after fulfillment in the API, disabled the action in the UI and added regression tests.", url: "https://github.com/janavipandole/Cara/pull/5762" },
-  { project: "SpectraX", merged: "Jun 2026", change: "Built an SVG dial that updates joint angles frame by frame during exercise.", url: "https://github.com/Somil450/spectrax_1/pull/592" },
   { project: "NyayaVanni", merged: "Jul 2026", change: "Added PNG export for the legal knowledge graph, keeping the active theme and excluding on-screen controls.", url: "https://github.com/choudharyms/NyayaVanni/pull/582" },
+  { project: "SpectraX", merged: "Jun 2026", change: "Built an SVG dial that updates joint angles frame by frame during exercise.", url: "https://github.com/Somil450/spectrax_1/pull/592" },
 ];
 
 export type Certificate = { title: string; issuer: string; date?: string; pdf: Pdf };

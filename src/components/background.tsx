@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactForm, CopyEmail } from "./controls";
 import { profile, skills, journey } from "@/content/profile";
 import { contributions, courses, primaryCertificates, type Certificate } from "@/content/credentials";
@@ -28,10 +29,17 @@ export function Background() {
   return (
     <>
       <section className="bio split" id="about" aria-labelledby="about-title" tabIndex={-1}>
-        <h2 id="about-title">About me</h2>
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p className="philosophy">{profile.philosophy}</p>
+        </div>
         <div>
           <p className="statement">{profile.about}</p>
-          <p className="body-copy">{profile.philosophy}</p>
+          <p className="body-copy">{profile.approach}</p>
+          <p className="body-copy">
+            In <Link prefetch={false} href="/work/hostel-manager">Hostel Manager</Link>, I asked what would happen if two people assigned the same bed at once. A database constraint prevents the second assignment.
+          </p>
+          <p className="body-copy">{profile.growth}</p>
         </div>
       </section>
 

@@ -5,10 +5,13 @@ export const profile = {
   name: "Anurag Singh",
   location: "Agra, India",
   role: "Full-stack developer",
-  intro: "Computer science undergraduate at GLA University. I build practical web applications and care about the details.",
-  about: "I’m from Agra, India. Before I start building, I like to ask what someone is trying to do and where they get stuck.",
-  philosophy: "When something goes wrong, I stay calm and work through it one step at a time. For Hostel Manager, that meant asking what happens if two people assign the same bed at once. A database constraint keeps the second assignment from going through.",
-  interests: "I play cricket at college, go to the gym and run. I also enjoy travelling.",
+  intro: "I build thoughtful web applications, with a focus on functionality, reliability and the details that shape the user experience.",
+  education: "Computer Science undergraduate at GLA University.",
+  about: "I'm a full-stack developer and Computer Science undergraduate based in Agra, India. I enjoy turning practical problems into well-structured, reliable applications.",
+  approach: "My approach to development starts with understanding the problem before writing code. I value clear thinking, staying composed under pressure and paying attention to the details that make a product work better.",
+  growth: "I'm continuously strengthening my understanding of software engineering, with a particular interest in building complete applications and understanding the decisions behind them. What I find most rewarding is seeing an idea become something useful through consistent effort.",
+  philosophy: "Understand the problem. Build with purpose. Refine the details.",
+  interests: "Away from my desk, you'll usually find me at the gym, playing cricket or going for a run. I also enjoy travelling and exploring new places. Staying active helps me maintain balance and discipline.",
   email: "singhanurag0317@gmail.com",
   social: {
     GitHub: "https://github.com/singhanurag0317-bit",
@@ -23,14 +26,15 @@ export const profile = {
 
 export const journey: {title: string; detail: string; date?: string}[] = [
   {title: "GLA University, Mathura", detail: "B.Tech in Computer Science and Engineering (Core)", date: "2024–2028 (expected)"},
-  {title: "NoctraTech", date: "December 2025", detail: "Founder. I developed the entire website, including the enquiry workflow."},
+  {title: "NoctraTech", date: "December 2025", detail: "As founder, I built the website from end to end. I chose to validate enquiries and send email on the server so mail credentials stay private."},
   {title: "GirlScript Summer of Code (GSSoC)", detail: "Open-source contributor", date: "2026"},
 ];
 
 export const skills = {
   Frontend: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
-  "Backend and data": ["Node.js", "Express.js", "REST APIs", "Authentication and authorization", "MongoDB", "Mongoose", "SQL"],
+  Backend: ["Node.js", "Express.js", "REST APIs", "Authentication and authorization"],
+  Databases: ["MongoDB", "Mongoose", "SQL"],
   "Engineering and tools": ["Git", "GitHub", "Docker", "Vercel", "Linux and terminal", "Testing fundamentals"],
-  "Programming practice": ["Java", "Data structures and algorithms"],
+  Programming: ["Java", "Data structures and algorithms"],
   "Currently exploring": ["TypeScript", "PostgreSQL", "Prisma"],
 };

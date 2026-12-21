@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 // Never use a Vercel preview hostname as a canonical URL.
 const origin = process.env.VERCEL_ENV === "production"
   ? "https://portfolio-i5bp.vercel.app"
-  : process.env.SITE_URL;
+  : process.env.VERCEL_ENV ? undefined : process.env.SITE_URL;
 export const site = origin ? new URL(origin) : null;
 if (site && (site.protocol !== "https:" || site.href !== site.origin + "/")) {
   throw new Error("SITE_URL must be an HTTPS origin without a path.");
