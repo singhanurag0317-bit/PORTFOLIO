@@ -65,10 +65,10 @@ export default async function CaseStudy(props: Props) {
         <h2 className="case-label">My contribution</h2>
         <p className="case-lead">{project.contribution}</p>
         <p className="text-accent">{project.stack.join(" · ")}</p>
-        <div className="flex flex-wrap gap-x-8 mt-5">
-          <TextLink href={project.repository}>View code</TextLink>
+        <div className="case-actions">
           {project.walkthrough && <a className="work-link" href="#walkthrough">Watch walkthrough ({project.walkthrough})</a>}
           {project.website && <TextLink href={project.website}>{project.siteLabel ?? "Visit site"}</TextLink>}
+          <TextLink href={project.repository}>View code</TextLink>
         </div>
         <p className="text-muted">{project.access}</p>
         <ol className="flow" aria-label={project.slug === "hostel-manager" ? "Record relationships" : "Data flow"}>
@@ -91,6 +91,15 @@ export default async function CaseStudy(props: Props) {
             </>}
           </div>
         </section>
+        {[
+          [project.decisionTitle, project.decision],
+          ["What I tested", project.verification],
+        ].map(([title, description]) =>
+          <section className="case-row" key={title}>
+            <h2>{title}</h2>
+            <p>{description}</p>
+          </section>
+        )}
         {project.walkthrough && (
           <section id="walkthrough" className="walkthrough">
             <h2 className="case-label">Local walkthrough · {project.walkthrough} · Fictional data</h2>
@@ -98,19 +107,10 @@ export default async function CaseStudy(props: Props) {
           </section>
         )}
         {project.screenshots.slice(1).map(image => <ProjectFigure key={image.src} image={image} />)}
-        {[
-          ["Design decision", project.decision],
-          ["Verification and limits", project.verification],
-        ].map(([title, description]) =>
-          <section className="case-row" key={title}>
-            <h2>{title}</h2>
-            <p>{description}</p>
-          </section>
-        )}
         <section className="case-row">
           <h2>Code and tests</h2>
           <div>
-            <div className="flex flex-wrap gap-x-6">
+            <div className="case-sources">
               {project.sources.map(([label, path]) => (
                 <TextLink key={label} href={path.startsWith("https:") ? path : project.repository + "/blob/main/" + path}>{label}</TextLink>
               ))}
