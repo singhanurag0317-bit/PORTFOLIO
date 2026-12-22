@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import { Arrow } from "./ui";
 
@@ -43,24 +43,48 @@ export function Resume({ hero = false, pdf }: { hero?: boolean; pdf: string | nu
 export function Navigation({ pdf }: { pdf: string | null }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  return (
-    <nav aria-label="Main" onKeyDown={event => {
-      if (event.key === "Escape" && open && !document.querySelector("dialog[open]")) {
-        setOpen(false);
+  const nav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 741px)");
+    const close = () => setOpen(false);
+    function outside(event: Event) {
+      if (event.target instanceof Node && !nav.current?.contains(event.target)) close();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
+        close();
         toggle.current?.focus();
       }
-    }} onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-    }}>
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    desktop.addEventListener("change", close);
+    window.addEventListener("pagehide", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("pagehide", close);
+    };
+  }, [open]);
+
+  return (
+    <nav ref={nav} aria-label="Main">
       <button ref={toggle} className="menu" aria-controls="navigation" aria-expanded={open}
-        onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}
+        onClick={() => setOpen(value => !value)}>{open ? "Close" : "Menu"}
         <svg aria-hidden width="20" height="20" stroke="currentColor" strokeWidth="1.6">
           <path d={open ? "M3 3L17 17M3 17L17 3" : "M0 6H20M0 14H20"}/>
         </svg>
       </button>
-      <div id="navigation" data-open={open}>
+      <div id="navigation" data-open={open} onClick={event => {
+        if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+      }}>
         {["Work", "About", "Contact"].map(item =>
-          <a key={item} href={"#" + item.toLowerCase()} onClick={() => setOpen(false)}>{item}</a>
+          <a key={item} href={"#" + item.toLowerCase()}>{item}</a>
         )}
         <Resume pdf={pdf} />
       </div>

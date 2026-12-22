@@ -32,6 +32,12 @@ try {
     assert.ok(await page.locator(".skip-link:focus-visible").count());
     if (width < 741) {
       await menu.click();
+      const links = page.locator("#navigation");
+      const work = links.getByRole("link", { name: "Work" });
+      assert.ok((await work.boundingBox()).width >= (await links.boundingBox()).width - 2);
+      await page.mouse.click(4, 320);
+      await links.waitFor({ state: "hidden" });
+      await menu.click();
       await menu.press("Escape");
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
     }
@@ -63,6 +69,11 @@ try {
       await page.waitForURL("**/#work");
     }
   }
+  const resume = await page.locator(".nav-resume").getAttribute("href");
+  assert.equal(await page.locator(".action.secondary").getAttribute("href"), resume);
+  const legacy = await context.request.get("/documents/anurag-singh-resume.pdf");
+  assert.equal(new globalThis.URL(legacy.url()).pathname, resume);
+  assert.deepEqual(await legacy.body(), readFileSync("public" + resume));
   const files = await page.locator('a[href$=".pdf"]').evaluateAll(links => links.map(a => a.pathname));
   assert.equal(files.length, 8);
   assert.equal(new Set(files).size, 7);

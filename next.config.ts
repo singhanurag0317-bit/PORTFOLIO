@@ -4,7 +4,7 @@ const previewHost = process.env.CODEX_PREVIEW_HOST;
 
 export default {
   async redirects() {
-    return [
+    const legacyPages = [
       { source: "/index.html", destination: "/" },
       { source: "/projects.html", destination: "/#work" },
       { source: "/about.html", destination: "/#about" },
@@ -12,6 +12,14 @@ export default {
       { source: "/certificates.html", destination: "/#cert-title" },
       { source: "/contact.html", destination: "/#contact" },
     ].map(route => ({ ...route, permanent: true }));
+    return [
+      ...legacyPages,
+      {
+        source: "/documents/anurag-singh-resume.pdf",
+        destination: "/documents/anurag-singh-resume-d5deb93d.pdf",
+        permanent: false,
+      },
+    ];
   },
   async headers() {
     return [{

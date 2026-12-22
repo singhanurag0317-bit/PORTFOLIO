@@ -20,7 +20,7 @@ export const profile = {
     Instagram: "https://www.instagram.com/anurag_jadon15/",
   },
   portrait: { src: "/images/portrait/anurag.jpg", alt: "Anurag Singh", width: 1254, height: 1254 } satisfies Artwork,
-  resume: "/documents/anurag-singh-resume.pdf" as Pdf,
+  resume: "/documents/anurag-singh-resume-d5deb93d.pdf" as Pdf,
 };
 
 export const journey: {title: string; detail: string; date?: string}[] = [
