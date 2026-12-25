@@ -24,7 +24,11 @@ export function Resume({ hero = false, pdf }: { hero?: boolean; pdf: string | nu
   const dialog = useRef<HTMLDialogElement>(null);
   const label = hero ? <>View résumé <Arrow /></> : "Resume";
   const style = hero ? "action secondary" : "nav-resume";
-  if (pdf) return <a href={pdf} className={style}>{label}</a>;
+  if (pdf) return <a href={pdf} className={style}>{label}{!hero && (
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M4 16 16 4M5 4h11v11" />
+    </svg>
+  )}</a>;
   return (
     <>
       <button className={style} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>{label}</button>
@@ -58,13 +62,13 @@ export function Navigation({ pdf }: { pdf: string | null }) {
         toggle.current?.focus();
       }
     }
-    document.addEventListener("pointerdown", outside);
+    document.addEventListener("click", outside, true);
     document.addEventListener("focusin", outside);
     document.addEventListener("keydown", escape);
     desktop.addEventListener("change", close);
     window.addEventListener("pagehide", close);
     return () => {
-      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("click", outside, true);
       document.removeEventListener("focusin", outside);
       document.removeEventListener("keydown", escape);
       desktop.removeEventListener("change", close);
@@ -80,11 +84,13 @@ export function Navigation({ pdf }: { pdf: string | null }) {
           <path d={open ? "M3 3L17 17M3 17L17 3" : "M0 6H20M0 14H20"}/>
         </svg>
       </button>
+      {open && <button type="button" className="menu-backdrop" tabIndex={-1}
+        aria-label="Dismiss navigation" onClick={() => setOpen(false)} />}
       <div id="navigation" data-open={open} onClick={event => {
         if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
       }}>
         {["Work", "About", "Contact"].map(item =>
-          <a key={item} href={"#" + item.toLowerCase()}>{item}</a>
+          <a key={item} href={"#" + item.toLowerCase()}>{item}<Arrow /></a>
         )}
         <Resume pdf={pdf} />
       </div>

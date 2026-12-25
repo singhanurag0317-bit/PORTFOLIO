@@ -1,12 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
+import { HomeImage } from "./home-image";
 import { flagship, teaser, supportingProjects, type SupportingProject, type FeaturedProject } from "@/content/projects";
 import { Arrow } from "./ui";
 
 // These match the alternating seven- and five-column spans in .work-grid.
 const mobile = "(max-width: 564px) 88vw, (max-width: 740px) 496px";
 const coverSizes = {
-  featured: "(max-width: 1440px) 90vw, 1296px",
+  featured: mobile + ", (max-width: 1440px) 90vw, 1296px",
   wide: mobile + ", (max-width: 1440px) 51.4vw, 740px",
   narrow: mobile + ", (max-width: 1440px) 36vw, 518px",
 };
@@ -16,7 +16,7 @@ function WorkLink({ project, sizes }: { project: SupportingProject | FeaturedPro
   return (
     <Link prefetch={false} className="work-item" href={`/work/${project.slug}`}>
       {cover && <div className="work-cover">
-        <Image src={cover} fill alt="" sizes={sizes} />
+        <HomeImage src={cover} sizes={sizes} />
       </div>}
       <h3>{project.title}<span className="sr-only"> case study</span> <Arrow /></h3>
       {project.placement === "supporting" && (
@@ -35,7 +35,7 @@ export function WorkGrid() {
     <>
       {flagship.status === "ready" ? <WorkLink project={flagship.project} sizes={coverSizes.featured} /> :
         <div className="flagship-teaser">
-          <Image src={teaser.image} alt="" fill sizes={coverSizes.featured} />
+          <HomeImage src={teaser.image} sizes={coverSizes.featured} />
           <p>{teaser.message}</p>
         </div>}
       <div className="work-grid">

@@ -23,10 +23,14 @@ export default {
   },
   async headers() {
     return [{
+      source: "/optimized/:file.avif",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    }, {
       source: "/documents/:path*",
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     }];
   },
+  experimental: { inlineCss: true },
   devIndicators: false,
   images: { deviceSizes: [480, 544, 640, 704, 768, 896, 1080, 1366, 1920] },
   ...(previewHost && { allowedDevOrigins: [previewHost] }),

@@ -11,6 +11,17 @@ try {
   const context = await browser.newContext({ baseURL, reducedMotion: "reduce" });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
+  // Dismissing the overlay must not activate the résumé link underneath.
+  const phone = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
+  await phone.goto("/", { waitUntil: "networkidle" });
+  const resumeButton = await phone.locator(".action.secondary").boundingBox();
+  await phone.locator(".menu").tap();
+  await phone.locator("#navigation").waitFor({ state: "visible" });
+  await phone.touchscreen.tap(resumeButton.x + 20, resumeButton.y + 20);
+  await phone.locator("#navigation").waitFor({ state: "hidden" });
+  assert.equal(phone.url(), new globalThis.URL("/", baseURL).href);
+  await phone.close();
+
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   async function images() {

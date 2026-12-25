@@ -1,6 +1,6 @@
 import { Background, SiteFooter } from "@/components/background";
 import { availablePdf } from "@/lib/documents";
-import Image from "next/image";
+import { HomeImage } from "@/components/home-image";
 import { Arrow, Container, Monogram } from "@/components/ui";
 import { Navigation, Resume } from "@/components/controls";
 import { profile } from "@/content/profile";
@@ -32,8 +32,8 @@ async function Portrait() {
   return (
     <figure>
       <div className="portrait">
-        {(photo || placeholder) && <Image src={photo?.src ?? placeholder!} alt={photo?.alt ?? ""}
-          fill preload fetchPriority="high" sizes="(max-width: 564px) 88vw, (max-width: 740px) 496px, (max-width: 1440px) 34vw, 480px" />}
+        {(photo || placeholder) && <HomeImage src={photo?.src ?? placeholder!.src} alt={photo?.alt ?? ""}
+          hero sizes="(max-width: 564px) 88vw, (max-width: 740px) 496px, (max-width: 1440px) 34vw, 480px" />}
       </div>
       {placeholder && <figcaption>Temporary portrait</figcaption>}
     </figure>
