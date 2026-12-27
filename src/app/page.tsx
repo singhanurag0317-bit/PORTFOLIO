@@ -1,3 +1,5 @@
+import { QuickNavigation } from "@/components/quick-navigation";
+import { publishedNotes } from "@/content/notes";
 import { Background, SiteFooter } from "@/components/background";
 import { availablePdf } from "@/lib/documents";
 import { HomeImage } from "@/components/home-image";
@@ -33,7 +35,7 @@ async function Portrait() {
     <figure>
       <div className="portrait">
         {(photo || placeholder) && <HomeImage src={photo?.src ?? placeholder!.src} alt={photo?.alt ?? ""}
-          hero sizes="(max-width: 564px) 88vw, (max-width: 740px) 496px, (max-width: 1440px) 34vw, 480px" />}
+          priority sizes="(max-width: 564px) 88vw, (max-width: 740px) 496px, (max-width: 1440px) 34vw, 480px" />}
       </div>
       {placeholder && <figcaption>Temporary portrait</figcaption>}
     </figure>
@@ -49,7 +51,8 @@ export default function Home() {
       }} />
       <header>
         <a href="#" aria-label="Anurag Singh home"><Monogram /></a>
-        <Navigation pdf={pdf} />
+        <QuickNavigation />
+        <Navigation pdf={pdf} showNotes={publishedNotes.length > 0} />
       </header>
       <main id="content" tabIndex={-1}>
         <section id="home" className="hero" aria-labelledby="name">

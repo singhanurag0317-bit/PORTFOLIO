@@ -7,13 +7,13 @@ const manifest = "public/optimized/images.json";
 const variants: Record<string, string> = existsSync(manifest)
   ? JSON.parse(readFileSync(manifest, "utf8")) : {};
 
-export function HomeImage({ src, sizes, alt = "", hero = false }: {
-  src: string; sizes: string; alt?: string; hero?: boolean;
+export function HomeImage({ src, sizes, alt = "", priority = false }: {
+  src: string; sizes: string; alt?: string; priority?: boolean;
 }) {
   const { props } = getImageProps({
     src, sizes, alt, fill: true,
-    loading: hero ? "eager" : "lazy",
-    fetchPriority: hero ? "high" : "low",
+    loading: priority ? "eager" : "lazy",
+    fetchPriority: priority ? "high" : "low",
   });
   return (
     <picture className="contents">

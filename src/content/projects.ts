@@ -23,7 +23,7 @@ export type Project = {
   siteLabel?: string;
 };
 
-export type SupportingProject = Project & { placement: "supporting"; cover: string; highlights: string[]; availability: string };
+export type SupportingProject = Project & { placement: "supporting"; cover: string; highlights: string[]; engineering: string; availability: string };
 export type FeaturedProject = Project & { placement: "flagship" };
 export type Flagship = { status: "pending" } |
   { status: "ready"; project: FeaturedProject };
@@ -39,7 +39,51 @@ export const flagship: Flagship = { status: "pending" };
 export const supportingProjects: SupportingProject[] = [
   {
     placement: "supporting",
+    slug: "devconnect",
+    engineering: "One MongoDB update prevents two approvals for the last spot.",
+    cover: "/images/covers/devconnect.png",
+    title: "DevConnect",
+    summary: "Helps developers share engineering notes, match with projects by skill and availability, and manage join requests.",
+    stack: ["Node.js", "Express", "MongoDB", "Mongoose", "EJS"],
+    repository: "https://github.com/singhanurag0317-bit/DevConnect",
+    website: "https://devconnect-1y5l.onrender.com/projects/demo",
+    siteLabel: "Try matching",
+    access: "Explore fictional teams without signing in.",
+    screenshots: [
+      {
+        src: "/images/projects/matching-preview.webp", width: 1366, height: 1633,
+        alt: "Matching board with fictional teams and a breakdown of a suggested match",
+        caption: "The local matching board explains how each team fits the selected preferences.",
+      },
+      {
+        src: "/images/projects/dashboard.webp", width: 1320, height: 860,
+        alt: "Fictional developer dashboard with an engineering note about feed pagination",
+        caption: "The dashboard brings a developer’s posts and writing tools together.",
+      },
+    ],
+    contribution: "I built DevConnect to help developers find teammates. The matching board shows how skills, preferred role and weekly availability affect each recommendation.",
+    workflow: "Try changing only your available hours. In the Campus atlas example, matching one of two skills earns 35 points, the right role adds 20 and two of four hours add 5. That gives a 60% match. Leaving hours blank removes that factor from the calculation.",
+    decisionTitle: "The last open spot",
+    decision: "Two applicants might be approved at the same time. I combined the ownership, pending request and capacity checks in one MongoDB update. Once the last place is filled, the second approval can’t claim it.",
+    verification: "I tested two simultaneous approvals for the last spot against a local MongoDB database. One succeeded and the other returned a conflict. The public demo lets you explore rankings with fictional teams. Joining a team requires an account.",
+    highlights: ["Express", "MongoDB", "EJS"],
+    availability: "Interactive demo",
+    walkthrough: "0:36",
+    flow: ["Preferences", "Express route", "Weighted ranking", "EJS results"],
+    testCommand: "npm ci && npm test",
+    sources: [
+      ["Scoring example", "docs/MATCHING.md"],
+      ["Ranking algorithm", "services/matchingService.js"],
+      ["Request updates", "routes/projects.js"],
+      ["Indexes", "models/Project.js"],
+      ["Matching tests", "tests/matching.test.js"],
+      ["MongoDB tests", "tests/projects.test.js"],
+    ],
+  },
+  {
+    placement: "supporting",
     slug: "mailpulse",
+    engineering: "Sync retries update the same Gmail thread without duplicating it.",
     cover: "/images/covers/mailpulse.png",
     title: "MailPulse",
     summary: "Flags hiring emails and deadlines across Gmail accounts and shows which rules matched.",
@@ -79,6 +123,7 @@ export const supportingProjects: SupportingProject[] = [
   {
     placement: "supporting",
     slug: "hostel-manager",
+    engineering: "A unique SQL constraint keeps two students from sharing one bed.",
     cover: "/images/covers/hostel-manager.png",
     title: "Hostel Manager",
     summary: "Keeps bed assignments, complaints, notices and rent records in one place, with separate access for students and administrators.",
@@ -119,49 +164,8 @@ export const supportingProjects: SupportingProject[] = [
   },
   {
     placement: "supporting",
-    slug: "devconnect",
-    cover: "/images/covers/devconnect.png",
-    title: "DevConnect",
-    summary: "Helps developers share engineering notes, match with projects by skill and availability, and manage join requests.",
-    stack: ["Node.js", "Express", "MongoDB", "Mongoose", "EJS"],
-    repository: "https://github.com/singhanurag0317-bit/DevConnect",
-    website: "https://devconnect-1y5l.onrender.com/projects/demo",
-    siteLabel: "Try matching",
-    access: "Explore fictional teams without signing in.",
-    screenshots: [
-      {
-        src: "/images/projects/matching-preview.webp", width: 1366, height: 1633,
-        alt: "Matching board with fictional teams and a breakdown of a suggested match",
-        caption: "The local matching board explains how each team fits the selected preferences.",
-      },
-      {
-        src: "/images/projects/dashboard.webp", width: 1320, height: 860,
-        alt: "Fictional developer dashboard with an engineering note about feed pagination",
-        caption: "The dashboard brings a developer’s posts and writing tools together.",
-      },
-    ],
-    contribution: "I built DevConnect to help developers find teammates. The matching board shows how skills, preferred role and weekly availability affect each recommendation.",
-    workflow: "Try changing only your available hours. In the Campus atlas example, matching one of two skills earns 35 points, the right role adds 20 and two of four hours add 5. That gives a 60% match. Leaving hours blank removes that factor from the calculation.",
-    decisionTitle: "The last open spot",
-    decision: "Two applicants might be approved at the same time. I combined the ownership, pending request and capacity checks in one MongoDB update. Once the last place is filled, the second approval can’t claim it.",
-    verification: "I tested two simultaneous approvals for the last spot against a local MongoDB database. One succeeded and the other returned a conflict. The public demo lets you explore rankings with fictional teams. Joining a team requires an account.",
-    highlights: ["Express", "MongoDB", "EJS"],
-    availability: "Local demo",
-    walkthrough: "0:36",
-    flow: ["Preferences", "Express route", "Weighted ranking", "EJS results"],
-    testCommand: "npm ci && npm test",
-    sources: [
-      ["Scoring example", "docs/MATCHING.md"],
-      ["Ranking algorithm", "services/matchingService.js"],
-      ["Request updates", "routes/projects.js"],
-      ["Indexes", "models/Project.js"],
-      ["Matching tests", "tests/matching.test.js"],
-      ["MongoDB tests", "tests/projects.test.js"],
-    ],
-  },
-  {
-    placement: "supporting",
     slug: "noctratech",
+    engineering: "Server-side validation keeps invalid enquiries out of the inbox.",
     cover: "/images/covers/noctratech.png",
     title: "NoctraTech",
     summary: "A company website that presents services and routes validated project enquiries to the business inbox.",

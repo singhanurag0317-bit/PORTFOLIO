@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ProjectCard } from "./project-card";
 import { HomeImage } from "./home-image";
 import { flagship, teaser, supportingProjects, type SupportingProject, type FeaturedProject } from "@/content/projects";
 import { Arrow } from "./ui";
@@ -14,10 +14,9 @@ const coverSizes = {
 function WorkLink({ project, sizes }: { project: SupportingProject | FeaturedProject; sizes: string }) {
   const cover = project.placement === "supporting" ? project.cover : project.screenshots[0]?.src;
   return (
-    <Link prefetch={false} className="work-item" href={`/work/${project.slug}`}>
-      {cover && <div className="work-cover">
-        <HomeImage src={cover} sizes={sizes} />
-      </div>}
+    <ProjectCard slug={project.slug} title={project.title} sizes={sizes}
+      cover={cover && <HomeImage src={cover} sizes={sizes} />}
+      preview={project.placement === "supporting" ? project.screenshots[0] : undefined}>
       <h3>{project.title}<span className="sr-only"> case study</span> <Arrow /></h3>
       {project.placement === "supporting" && (
         <div className="work-meta">
@@ -26,7 +25,9 @@ function WorkLink({ project, sizes }: { project: SupportingProject | FeaturedPro
         </div>
       )}
       <p>{project.summary}</p>
-    </Link>
+      {project.placement === "supporting" &&
+        <p className="engineering-note">{project.engineering}</p>}
+    </ProjectCard>
   );
 }
 
@@ -35,7 +36,7 @@ export function WorkGrid() {
     <>
       {flagship.status === "ready" ? <WorkLink project={flagship.project} sizes={coverSizes.featured} /> :
         <div className="flagship-teaser">
-          <HomeImage src={teaser.image} sizes={coverSizes.featured} />
+          <HomeImage src={teaser.image} priority sizes={coverSizes.featured} />
           <p>{teaser.message}</p>
         </div>}
       <div className="work-grid">

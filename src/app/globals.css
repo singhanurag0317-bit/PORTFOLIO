@@ -15,7 +15,7 @@
   --text-lead: clamp(1.2rem, 1.8vw, 1.85rem);
 }
 
-html { color-scheme: dark; background: var(--color-canvas); color: var(--color-ink); }
+html { --header-height: 4.75rem; scroll-padding-top: var(--header-height); color-scheme: dark; background: var(--color-canvas); color: var(--color-ink); }
 ::selection { background: var(--color-accent); color: var(--color-canvas); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .container-frame { container-type: inline-size; overflow-wrap: anywhere; width: min(90%, 81rem); margin: auto; }
@@ -25,17 +25,21 @@ header, #navigation, .actions, .action, .menu, .text-link, .work-link {
   align-items: center;
 }
 header {
-  position: relative;
-  z-index: 1;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--color-canvas);
   justify-content: space-between;
   padding: 0 .65%;
-  min-height: clamp(4.5rem, 7.5vw, 6.5rem);
+  min-height: var(--header-height);
   border-bottom: 1px solid var(--color-rule);
 }
 header a, header button, .text-link, .work-link { display: inline-flex; align-items: center; min-height: 44px; }
 #navigation > a svg { display: none; }
 #navigation { gap: clamp(1.75rem, 3.4vw, 3rem); }
 .menu, .menu-backdrop { display: none; }
+#navigation a[aria-current] { color: var(--color-accent); }
+#navigation a[aria-current]::after { transform: scaleX(1); }
 .hero {
   display: grid;
   grid-template-columns: 56% 37.5%;
@@ -82,7 +86,9 @@ dialog::backdrop { background: #000a; }
 }
 @media (max-width: 740px) {
   .container-frame { width: min(88%, 31rem); }
-  header { padding: 0; min-height: 4rem; }
+  html { --header-height: 4rem; }
+  header { padding: 0; }
+  #navigation a[aria-current] { box-shadow: inset 3px 0 var(--color-accent); }
   .menu { display: flex; gap: .7rem; font-weight: 500; }
   .menu svg, .menu[aria-expanded="true"] { color: var(--color-accent); }
   header .menu-backdrop {
@@ -189,7 +195,8 @@ dialog::backdrop { background: #000a; }
   gap: clamp(2rem, 4vw, 4rem) 3%;
   margin-block: clamp(1.75rem, 4vw, 3.5rem) 1rem;
 }
-.work-item { display: block; grid-column: span 5; }
+.work-item { position: relative; grid-column: span 5; }
+.project-link { display: block; }
 .work-item:nth-child(4n+1), .work-item:nth-child(4n) { grid-column: span 7; }
 .work-item:nth-child(2), .work-item:nth-child(3) { align-self: center; }
 .work-cover {
@@ -219,11 +226,56 @@ dialog::backdrop { background: #000a; }
   font-size: clamp(.85rem, 1.15vw, 1rem);
 }
 .work-meta span:last-child { color: var(--color-accent); border-left: 1px solid var(--color-rule); padding-left: .75rem; }
-.work-item svg { width: .85em; color: var(--color-accent); }
-.work-item:is(:hover,:focus-visible) h3 { color: var(--color-accent); }
+.work-item h3 svg { width: .85em; color: var(--color-accent); }
+.project-link:is(:hover,:focus-visible) h3 { color: var(--color-accent); }
+.work-item .engineering-note {
+  color: var(--color-accent);
+  font-size: clamp(.94rem, 1.2vw, 1.06rem);
+  line-height: 1.5;
+  margin-top: .8rem;
+  padding-left: .8rem;
+  border-left: 2px solid var(--color-rule);
+}
+.product-preview { opacity: 0; object-position: center top; }
+[data-project="noctratech"] .product-preview { object-fit: contain; background: #030303; }
+.work-cover[data-preview="true"] .product-preview { opacity: 1; }
+.preview-toggle { display: none; }
+@media (max-width: 740px), (any-pointer: coarse), (hover: none) {
+  .work-item:has(.preview-toggle) { container-type: inline-size; }
+  .work-item:has(.preview-toggle) h3 {
+    margin-top: .55rem;
+    padding-right: 6.25rem;
+    min-height: 44px;
+    justify-content: flex-start;
+    gap: .35rem;
+  }
+  @container (width < 325px) {
+    .work-item h3 svg { display: none; }
+  }
+  .preview-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    position: absolute;
+    inset: calc(56.25cqw + .55rem) 0 auto auto;
+    min-height: 44px;
+    padding-inline: .25rem;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--color-copy);
+  }
+  .preview-toggle svg, .preview-toggle[aria-pressed="true"] { color: var(--color-accent); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .work-cover img { transition: transform .35s ease-out; }
-  .work-item:is(:hover,:focus-visible) img { transform: scale(1.018); }
+  .work-cover picture img { transition: transform .35s ease-out; }
+  .project-link:is(:hover,:focus-visible) picture img { transform: scale(1.018); }
+  .product-preview { transition: opacity .35s ease-in-out; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .32s; }
+  ::view-transition-new(.case-title) { animation: enter .28s ease-out; }
+  .case [role="tabpanel"]:not([hidden]) { animation: enter .2s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
 .case { max-width: 56rem; margin: clamp(2rem, 6vw, 6rem) auto; }
 .case h1 { font-size: clamp(2rem, 10vw, 5.5rem); }
@@ -251,7 +303,7 @@ dialog::backdrop { background: #000a; }
 .skip-link:focus { transform: none; }
 #content:focus { outline: none; }
 #work > .work-item { margin-top: 2rem; }
-.work-item h3 { text-wrap: balance; }
+.work-item h3 { text-wrap: balance; line-height: 1.2; margin-bottom: .5rem; }
 .work-item p, .case-lead, .case-row p { text-wrap: pretty; }
 .case-lead { max-width: 53ch; }
 .case-row p { color: var(--color-copy); }
@@ -271,9 +323,9 @@ dialog::backdrop { background: #000a; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   #navigation > :is(a, button)::after, .action svg, .work-link svg,
-  .text-link svg, .work-item h3, .work-item svg { transition: transform .2s ease-out, color .2s; }
+  .text-link svg, .work-item h3, .work-item h3 svg { transition: transform .2s ease-out, color .2s; }
   .action:active { transform: translateY(1px); }
-  :is(.action, .work-link, .work-item):is(:hover, :focus-visible) svg { transform: translateX(3px); }
+  :is(.action, .work-link, .project-link):is(:hover, :focus-visible) svg { transform: translateX(3px); }
   .text-link:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
   dialog[open] { animation: enter .18s ease-out; }
   @media (max-width: 740px) {
@@ -348,3 +400,14 @@ section.walkthrough { padding-block: 0 2rem; scroll-margin-top: 1rem; }
   .case-row p { font-size: 1.0625rem; }
   .case-actions, .case-sources { column-gap: 1rem; }
 }
+
+.reading { max-width: 44rem; }
+.reading h1 { font-size: clamp(2rem, 5vw, 4rem); text-wrap: balance; }
+.reading h2 { margin: 2rem 0 .65rem; font-size: 1.55rem; }
+.reading p { line-height: 1.65; color: var(--color-copy); }
+.reading pre { white-space: pre-wrap; margin-top: 1rem; padding: 1rem; background: var(--color-surface); }
+.reading > a, .note-list a { color: var(--color-accent); text-decoration: underline; text-underline-offset: .25em; }
+.reading > a { display: block; width: fit-content; margin-block: 1rem; }
+.note-list li, .reading .note-list { padding-top: 1.4rem; }
+.note-list li + li { margin-top: 1.4rem; border-top: 1px solid var(--color-divider); }
+.note-list small, .reading small { display: block; color: var(--color-muted); margin-block: .65rem; }

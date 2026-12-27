@@ -1,10 +1,18 @@
-# Anurag Singh · Portfolio V2
+# Anurag Singh · Portfolio V2.5
 
 Next.js App Router portfolio served by the existing Vercel project `portfolio-anurag` at https://portfolio-i5bp.vercel.app/. The four case studies are statically generated. The reserved flagship is a teaser with no detail route.
 
 ## Stack and structure
 
-Next.js 16 and React 19 render TypeScript pages with Tailwind CSS 4, component CSS and locally hosted Space Grotesk and Instrument Serif. The homepage and `src/app/work/[slug]/page.tsx` read typed content at build time. Server components check available documents and read walkthrough cues. Client components handle the menu, clipboard, contact feedback and timed playback. Images are served through Next Image with responsive sizes. Full-resolution case captures are available through their links.
+Next.js 16 and React 19 render TypeScript pages with Tailwind CSS 4, component CSS and locally hosted Space Grotesk and Instrument Serif. The site uses charcoal and sage regardless of OS theme or stored preferences. Motion styles respect reduced motion.
+
+### Rendering and interactions
+
+- The homepage and `src/app/work/[slug]/page.tsx` read typed content at build time. Server components check available documents and read walkthrough cues. The same ordered project list drives the grid, case navigation and sitemap.
+- `scripts/images.mjs` uses Sharp before dev and build to produce responsive, content-hashed AVIF files and a manifest in `public/optimized`. HomeImage prioritizes the portrait and teaser. The four project covers load lazily. Each ProjectCard requests its screenshot on hover, focus or an explicit preview action. Case figures use Next Image and link to the original files.
+- Navigation tracks visible sections. QuickNavigation builds the list of published destinations on the server. CommandPalette handles search, dialog focus, shortcuts and clipboard fallback. Press Ctrl+K or Command+K, use arrow keys and Enter, or tap the header search icon. Escape dismisses the dialog.
+- BuildViews defaults to the server-rendered Product panel. The URL fragment `#engineering` selects a dynamically imported lab for that project. The tab state follows browser history. Both panels share one canonical URL. Each lab links to source evidence and runs a simulation locally using functions in `src/lib`. No project account or connected database is needed.
+- The note index, individual notes, navigation, palette and sitemap use `publishedNotes` from `src/content/notes.ts`. Add only approved articles to the release branch. Keep all drafts and planned project material in private storage.
 
 ## Run locally
 
@@ -14,6 +22,7 @@ Use Node.js 24 and npm. From the checkout root run `npm ci` and `npm run dev`. O
 
 ```sh
 npm run lint
+npx next typegen
 npm run typecheck
 npm test
 npm audit
@@ -37,7 +46,9 @@ For the optional contact-route check, place a trusted checkout of singhanurag031
 
 Vercel previews always use noindex. Local builds default to noindex with a disallowed robots policy and empty sitemap. Leave SITE_URL unset for reviews. VERCEL_ENV=production selects the existing HTTPS origin in `src/lib/seo.ts`. For a domain migration update that origin and verify the canonical and Open Graph URLs, sitemap and redirects together.
 
-Only after approval, merge the tested change into main on singhanurag0317-bit/PORTFOLIO. The existing Vercel Git integration builds the release. Check the production alias, all four project routes, documents and robots policy. For an immediate rollback restore the previous successful deployment in that same project. Revert the corresponding Git commit on a branch, review and merge the revert to keep main consistent. Preserve history. The previous V2 baseline is d82ec21 and the earlier portfolio remains on backup/pre-v2-38cad49.
+1. Record the current main SHA and active Vercel deployment ID. Compare main against the reviewed base (`bd75560` for V2.5). Reconcile any divergence and rerun checks before merging. Review draft content for public repository visibility.
+2. Only after release approval, merge the reviewed branch into main on singhanurag0317-bit/PORTFOLIO. Use the existing Vercel Git integration and production alias. Check the five public routes, engineering deep links, contact configuration, résumé redirect, six certificates, robots and sitemap. Verify that draft routes still return 404.
+3. If production regresses, restore the recorded deployment in the same project. Revert the release through a reviewed Git change, then check the alias and affected paths again. Keep Git history and the earlier `backup/pre-v2-38cad49` branch intact.
 
 ### Contact delivery
 

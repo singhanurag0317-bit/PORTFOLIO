@@ -22,7 +22,7 @@ export function CopyEmail() {
 
 export function Resume({ hero = false, pdf }: { hero?: boolean; pdf: string | null }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const label = hero ? <>View résumé <Arrow /></> : "Resume";
+  const label = hero ? <>View résumé <Arrow /></> : "Résumé";
   const style = hero ? "action secondary" : "nav-resume";
   if (pdf) return <a href={pdf} className={style}>{label}{!hero && (
     <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -44,8 +44,39 @@ export function Resume({ hero = false, pdf }: { hero?: boolean; pdf: string | nu
   );
 }
 
-export function Navigation({ pdf }: { pdf: string | null }) {
+
+const mainSections = ["Work", "About", "Contact"];
+const withNotes = ["Work", "Notes", "About", "Contact"];
+
+export function Navigation({ pdf, showNotes }: { pdf: string | null; showNotes: boolean }) {
+  const sections = showNotes ? withNotes : mainSections;
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const targets = sections.map(name => document.getElementById(name.toLowerCase()));
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = targets.findLast(section => section && section.getBoundingClientRect().top <=
+        (nav.current?.closest("header")?.offsetHeight ?? 0) + 24);
+      setActive(atEnd ? "contact" : current?.id ?? "");
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [sections]);
   const toggle = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
 
@@ -89,8 +120,8 @@ export function Navigation({ pdf }: { pdf: string | null }) {
       <div id="navigation" data-open={open} onClick={event => {
         if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
       }}>
-        {["Work", "About", "Contact"].map(item =>
-          <a key={item} href={"#" + item.toLowerCase()}>{item}<Arrow /></a>
+        {sections.map(item =>
+          <a key={item} aria-current={active === item.toLowerCase() ? "location" : undefined} href={"#" + item.toLowerCase()}>{item}<Arrow /></a>
         )}
         <Resume pdf={pdf} />
       </div>

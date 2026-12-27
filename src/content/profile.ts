@@ -34,6 +34,12 @@ export const skills = {
   Backend: ["Node.js", "Express.js", "REST APIs", "Authentication and authorization"],
   Databases: ["MongoDB", "Mongoose", "SQL"],
   "Engineering and tools": ["Git", "GitHub", "Docker", "Vercel", "Linux and terminal", "Testing fundamentals"],
-  Programming: ["Java", "Data structures and algorithms"],
-  "Currently exploring": ["TypeScript", "PostgreSQL", "Prisma"],
+  Programming: ["Java", "TypeScript", "Data structures and algorithms"],
+};
+
+export const currently = {
+  Building: "A real-time collaboration platform that helps students study together remotely through private rooms and shared learning tools.",
+  Learning: "TypeScript, PostgreSQL and Prisma.",
+  Practising: "Data structures and algorithms in Java.",
+  Exploring: "How to design reliable backend systems.",
 };
